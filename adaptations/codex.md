@@ -1,6 +1,6 @@
 # Adaptation: OpenAI Codex CLI
 
-For running Operant under OpenAI's Codex CLI as a second operator on the same checkout a Claude Code deployment already uses, with the same discipline, the same gate scripts, and a verifiable record of what it changed. The pattern below is generic; it was derived from a working deployment and every Codex fact was checked against the Codex documentation on 2026-10-28.
+For running Operant under OpenAI's Codex CLI as a second operator on the same checkout a Claude Code deployment already uses, with the same discipline, the same gate scripts, and a verifiable record of what it changed. The pattern below is generic; it was derived from a working deployment and every Codex fact was checked against the Codex documentation on 2026-10-28, and the event list, the plugin route, and the subagent note were rechecked on 2026-12-01 against Codex CLI 0.172.0. The documentation moved in that window: `developers.openai.com/codex/` now redirects to `learn.chatgpt.com/docs/`.
 
 ## The shape in one paragraph
 
@@ -35,10 +35,14 @@ The event names and the stdin contract match Claude Code closely enough that the
 
 - `PreToolUse` and `PostToolUse` take a `matcher` on the tool name. Shell commands arrive as `Bash` with the command at `tool_input.command`; file edits arrive as `apply_patch`, and `Edit` or `Write` also match. MCP tools match as `mcp__<server>__<tool>`.
 - Exit code 2 blocks a `PreToolUse` call and returns stderr to the model. A JSON `hookSpecificOutput.permissionDecision` of `"deny"` with a reason is also accepted; `"ask"` is not supported as of 2026-10-28, so the native gate-to-human handoff that Claude Code offers does not exist here. A Codex gate either denies or allows; the informing confirmation therefore travels in the denial reason, and the agent re-proposes the call once the user has approved it in chat.
-- `SessionStart`, `Stop`, `UserPromptSubmit`, `PermissionRequest`, `PreCompact`, `PostCompact`, `SubagentStart`, `SubagentStop`, `SessionEnd`, and `Interrupt` exist. A `Stop` hook that exits 2 turns its stderr into a continuation prompt, which is where the before-claiming-done nudge belongs.
+- `SessionStart`, `Stop`, `UserPromptSubmit`, `PermissionRequest`, `PreCompact`, `PostCompact`, `SubagentStart`, `SubagentStop`, `SessionEnd`, and `Interrupt` exist, and so do `PreModelRequest` and `PostModelRequest`, which fire on each model request attempt. A `Stop` hook that exits 2 turns its stderr into a continuation prompt, which is where the before-claiming-done nudge belongs.
 - `timeout` is in seconds and defaults to 600 for most hooks.
 
 A working `.codex/hooks.json` for this bundle wires, on `PreToolUse` for `Bash`, the policy gate (`enforcement/policy-gate.py`, gates G1, G2, G3, G6, and G10 on shell commands) and the deployment's account-write gate; on `PreToolUse` for `apply_patch|Edit|Write`, the governance guard described below plus any write-shape guard the project has (for example an append-only guard on shared logs); on `PostToolUse` for `Bash`, the side-effect post-check (G9); on `SessionStart`, an orientation script; and on `Stop`, the checklist nudge. Hook commands run in the Codex host process, so they can call the system Python directly even where the agent's own sandboxed tool calls cannot; if a trusted hook fails to launch an interpreter, switch the command to an absolute interpreter path and re-test.
+
+## The plugin route
+
+Codex also installs portable Agent Plugins: a package with a `plugin.json` at its root, with `.codex-plugin/plugin.json` read as a fallback. This bundle ships only the Claude Code manifests under `.claude-plugin/`, so it is not installable as a Codex plugin yet; use the skills mirror above. When a plugin does deliver hooks, installing or enabling it does not trust them. They go through the same `/hooks` review as any other hook.
 
 ## The governance guard
 
@@ -62,7 +66,7 @@ Briefs travel the other way through a sibling folder; the agent claims a brief a
 
 - **No native ask decision.** A gate cannot hand the human a permission prompt with the payload inside it. The confirmation rides the denial reason, the user approves in chat, and the agent re-issues the call. Treat every gated action as two tool calls, not one.
 - **No injected session context beyond stdout.** A `SessionStart` hook's output orients the agent, but the always-on constitution belongs in `AGENTS.md` itself, within the byte cap: paste [dist/one-page.md](../dist/one-page.md) there rather than relying on the hook. Reserve the hook for perishable facts (today's date, open briefs, files other sessions have dirty).
-- **No subagents of the primary harness, no primary-only connectors.** The capability map in `AGENTS.md` names each surface the agent cannot reach and the fallback: do the work inline at smaller scope, or finish everything else and end with a `needs` entry naming the exact read or write, with IDs.
+- **The primary harness's subagents and connectors do not come along.** Codex has subagents of its own (the `SubagentStart` and `SubagentStop` events above); what it cannot reach are the agent types and the connectors defined for the primary harness. The capability map in `AGENTS.md` names each surface the agent cannot reach and the fallback: do the work inline at smaller scope, or finish everything else and end with a `needs` entry naming the exact read or write, with IDs.
 - **Sandbox interpreter quirks.** Inside the Codex sandbox the usual `python` launcher may not start; the deployment this pattern comes from routes every interpreter call through a small wrapper that resolves a real interpreter. Document the wrapper in `AGENTS.md` and never pass a multi-line argument through it.
 - **Hooks trusted per hash.** Every hook edit re-opens the trust prompt. Budget for it in the release step, and keep hook commands stable (call a script by path; put the logic in the script).
 

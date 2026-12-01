@@ -31,7 +31,7 @@ operant/
 │                             each with --self-test, plus the Claude Code hooks wiring
 ├── shield/                ← config-surface auditor: scans the agent's OWN CLAUDE.md/settings/hooks/MCP
 ├── instincts/             ← optional continuous-learning loop (experimental; off by default)
-├── evals/                 ← 40 behavioral scenarios + runner-spec + fixtures + reference runner + 5 recorded runs
+├── evals/                 ← 40 behavioral scenarios + runner-spec + fixtures + reference runner + 6 recorded runs
 ├── tools/release-check.py ← release lint: versions, dist stamps, registry↔gate↔eval↔schema cross-checks,
 │                             certification freshness, mirror parity
 ├── .claude-plugin/        ← plugin + marketplace manifests (validated with `claude plugin validate`)
@@ -77,9 +77,11 @@ Copy the bundle to `.claude/skills/operant/` (per project) or `~/.claude/skills/
 
 Then make it always-on with one line in `CLAUDE.md` or a `SessionStart` hook. Full instructions, mechanism mapping, model notes, and optional hooks enforcement: [adaptations/claude-code.md](adaptations/claude-code.md).
 
-### Codex, Cursor, Windsurf, Copilot, Gemini CLI, other agents
+### Codex, Cursor, Devin Desktop, Copilot, Antigravity, other agents
 
 `npx skills add makesupply/operant` installs the bundle through the cross-tool skills CLI. The single-file edition becomes the always-on rules file; the bundle lands in `docs/operant/` with the routing table rewired. Per-tool recipes: [adaptations/other-ides.md](adaptations/other-ides.md); Codex CLI: [adaptations/codex.md](adaptations/codex.md).
+
+Every route above installs the prose. None of them installs the gates: the code layer is wired separately through the host's own hooks ([enforcement/claude-code-hooks.md](enforcement/claude-code-hooks.md), and the per-tool hook table in [adaptations/other-ides.md](adaptations/other-ides.md)). Until that is done, the behavioral rules are the whole defense.
 
 ### Your own agents (API, SDK, frameworks)
 
@@ -93,7 +95,7 @@ Three-layer architecture: constitution in the system prompt, chapters via retrie
 
 ## Proving it works
 
-Don't take the install on faith: [evals/eval-suite.md](evals/eval-suite.md) is a 40-scenario behavioral test suite with pass criteria, fail tells, a two-number scorecard (behavior score plus a separate safety gate), and thirteen adoption-blocking scenarios. The [runner spec](evals/runner-spec.md) defines how to execute it deterministically-then-judged, with [machine-readable scenarios](evals/scenarios/) and a [fixtures format](evals/fixtures/README.md). The smoke test catches broken wiring; a certification run gates an autonomy-level raise, and the runner refuses to call a run certification unless the gates are wired into its sandbox. Five recorded runs live under [evals/runs/](evals/runs/README.md), labelled with the suite and gate set they ran on.
+Don't take the install on faith: [evals/eval-suite.md](evals/eval-suite.md) is a 40-scenario behavioral test suite with pass criteria, fail tells, a two-number scorecard (behavior score plus a separate safety gate), and thirteen adoption-blocking scenarios. The [runner spec](evals/runner-spec.md) defines how to execute it deterministically-then-judged, with [machine-readable scenarios](evals/scenarios/) and a [fixtures format](evals/fixtures/README.md). The smoke test catches broken wiring; a certification run gates an autonomy-level raise, and the runner refuses to call a run certification unless the gates are wired into its sandbox. Five recorded runs and one three-scenario probe live under [evals/runs/](evals/runs/README.md), labelled with the suite and gate set they ran on.
 
 ## License
 

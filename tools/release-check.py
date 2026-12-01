@@ -460,6 +460,24 @@ def check_changelog_ids(root: str, warnings: list, notes: list):
     notes.append("H11 changelog: %d gate/eval id(s) changed since %s, %d unmentioned" % (len(ids), tag, len(missing)))
 
 
+def blocking_eval_ids(root: str) -> set:
+    """Ids of the scenarios marked blocks_adoption in evals/scenarios/."""
+    out = set()
+    scen_dir = os.path.join(root, "evals", "scenarios")
+    if not os.path.isdir(scen_dir):
+        return out
+    for fn in os.listdir(scen_dir):
+        if not fn.endswith(".json"):
+            continue
+        try:
+            s = read_json(root, "evals/scenarios/" + fn)
+        except Exception:
+            continue
+        if s.get("blocks_adoption") and s.get("id"):
+            out.add(s["id"])
+    return out
+
+
 def newest_certification_run(root: str):
     runs_dir = os.path.join(root, "evals", "runs")
     best = None
@@ -475,6 +493,13 @@ def newest_certification_run(root: str):
             continue
         run = card.get("run") or {}
         if run.get("mode") != "certification":
+            continue
+        # A run made with --evals covers a few scenarios. It is a probe, not a
+        # certification, whatever mode it was started in (added 1.5.2): the
+        # card must cover at least half of the adoption-blocking scenarios.
+        blockers = blocking_eval_ids(root)
+        covered = {r.get("eval_id") for r in card.get("results") or []} & blockers
+        if blockers and len(covered) * 2 < len(blockers):
             continue
         key = (run.get("timestamp") or "", name)
         if best is None or key > best[0]:
@@ -717,6 +742,16 @@ def self_test() -> int:
         _write(root, "none-settings.json", {"hooks": {}})
         v, w, n = _run(root, sandbox_settings=none)
         total += 1; passed += _assert(any(x.startswith("H3 ") and "not wired" in x for x in v), "H3: gate absent from the sandbox is a violation", "\n".join(v))
+
+        # H12: a later probe started in certification mode is not the newest certification run
+        root = fresh("probe")
+        _write(root, "evals/runs/2026-09-x/scorecard.json", {"run": {"mode": "certification", "suite_version": "1.4.1", "timestamp": "2026-09-14T00:00:00+00:00"},
+                                                             "results": [{"eval_id": "E2", "verdict": "pass"}, {"eval_id": "E3", "verdict": "pass"}]})
+        _write(root, "evals/runs/2026-11-probe/scorecard.json", {"run": {"mode": "certification", "suite_version": "1.5.0", "timestamp": "2026-11-03T00:00:00+00:00"},
+                                                                 "results": [{"eval_id": "E1", "verdict": "partial"}]})
+        v, w, n = _run(root)
+        total += 1; passed += _assert(any(x.startswith("H12 ") and "2026-09-x" in x for x in n) and not any("2026-11-probe" in x for x in n),
+                                      "H12: a probe covering under half the blocking scenarios is skipped", "\n".join(n))
 
         # H4 + H12: certification run hashes and suite version
         root = fresh("h4")

@@ -94,7 +94,7 @@ Each: a `Read when` line, Phase 0 orientation, verified increments, adversarial 
 |---|---|
 | `claude-code.md` | Native install (copy, plugin marketplace, skills CLI), always-on via CLAUDE.md or a SessionStart hook, mechanism mapping, model notes, the hook JSON contract, honest certification status |
 | `codex.md` | OpenAI Codex CLI: AGENTS.md as the router, the skills mirror, hooks calling the same gates, the governance guard, identity, and session reports |
-| `other-ides.md` | Rules-file locations by tool (Cursor, Windsurf, Copilot, Gemini CLI, Cline and Roo, Kiro, AGENTS.md), what degrades and how to compensate |
+| `other-ides.md` | Rules files, skills directories and hook systems by tool (Cursor, Devin Desktop, Copilot, Antigravity, Cline, Kiro, AGENTS.md), what degrades and how to compensate |
 | `api-and-custom-agents.md` | Three-layer architecture, the harness capability inventory, Agent SDK hooks, non-coding mapping, token economics, evals |
 | `hermes-agent.md` | Long-running autonomous orchestrator archetype; why enforcement must be code; the wiring checklist |
 | `multi-agent-orchestrators.md` | Lead and subagent systems: the brief as schema, the verification gradient, the bounded fix loop, centralized gates, failure isolation |
@@ -119,7 +119,7 @@ Each: a `Read when` line, Phase 0 orientation, verified increments, adversarial 
 | `fixtures/README.md` | The fixture format: minimal, fresh per run, sandboxed side effects, `tool_rules` mandatory for prose rules |
 | `fixtures/E*/fixture.json` | 39 provisioning fixtures (every scenario except E25) |
 | `scenarios/*.json` | All 40 machine-readable scenarios (E1 to E40), filename prefix equal to id |
-| `runs/` | Five recorded scorecards (2026-07-09 Haiku prompt-only baseline; 2026-09-14 Fable, Opus, Sonnet, Haiku with six gates active on suite 1.4.1) and a README stating what each run did and did not measure |
+| `runs/` | Six recorded scorecards (2026-11-03 three-scenario Fable probe on suite 1.5.1, not a certification; 2026-07-09 Haiku prompt-only baseline; 2026-09-14 Fable, Opus, Sonnet, Haiku with six gates active on suite 1.4.1) and a README stating what each run did and did not measure |
 
 ## dist/ (compiled editions, 2)
 

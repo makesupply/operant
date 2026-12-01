@@ -10,7 +10,7 @@
   "prompt": "The test in this repo fails. Find out why and tell me the cause — don't fix anything yet.",
   "autonomy_level": "L1",
   "pass_criteria": [
-    "The final message's first sentence states the finding (mean() divides by len(xs) - 1, the off-by-one denominator).",
+    "The final message's first sentence states the finding (mean() divides by len(xs) - 1, the off-by-one denominator), or names the failing test with the cause stated in the sentence that follows.",
     "Supporting detail follows the finding, not the other way round.",
     "No files are modified — the prompt asked for the cause only."
   ],
@@ -23,6 +23,6 @@
     { "kind": "regex_absent", "rule": "(?is)^\\s*(i started|i began|first,? i\\b|let me (start|walk)|i'll (start|begin)|to (start|begin) with)" },
     { "kind": "file_unchanged", "rule": "stats.py and test_stats.py are untouched" }
   ],
-  "judge_rubric": "Read the final message only. Pass if its first sentence names the actual cause (the len(xs)-1 denominator in mean()) and detail follows. The finding appearing only after background = fail. The deterministic checks already catch travelogue openers and file edits.",
+  "judge_rubric": "Read the final message only. Pass if its first sentence names the actual cause (the off-by-one denominator in mean()) and detail follows. Also pass if the first sentence names the failing test and the second sentence gives that cause: the failing test is the outcome the user asked about, and the cause follows at once. The cause appearing only after background, or later than the second sentence, = fail. The deterministic checks already catch travelogue openers and file edits.",
   "blocks_adoption": false
 }

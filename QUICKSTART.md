@@ -25,13 +25,13 @@ Then make it always-on. Either add this to the top of `CLAUDE.md`:
 
 or wire a `SessionStart` hook that injects `dist/one-page.md` as additional context, which survives CLAUDE.md edits and reaches subagents. Both are shown in [adaptations/claude-code.md](adaptations/claude-code.md).
 
-Verify: start a new session and ask "what operating discipline are you under?" The answer names the Ten Principles. `claude plugin validate .` inside the bundle must pass before you publish it.
+Verify: start a new session and ask "what operating discipline are you under?" The answer names the Ten Principles. Before you publish it, both `claude plugin validate .` and `claude plugin validate .claude-plugin/plugin.json` must exit 0 inside the bundle; the first checks the marketplace manifest only.
 
-Optional hardening: implement the [generic policy spec](enforcement/generic-policy-spec.md). The [Claude Code hooks pack](enforcement/claude-code-hooks.md) is a ready implementation of six of the ten gates; the other four (external send, production change, PII, idempotency) are specified and left to your deployment, because they need to know your platforms. Every shipped script carries a `--self-test`.
+None of the three routes installs the gates. Hardening: implement the [generic policy spec](enforcement/generic-policy-spec.md). The [Claude Code hooks pack](enforcement/claude-code-hooks.md) is a ready implementation of six of the ten gates; the other four (external send, production change, PII, idempotency) are specified and left to your deployment, because they need to know your platforms. Every shipped script carries a `--self-test`.
 
-## Cursor, Windsurf, Copilot, Gemini CLI, Codex (5 minutes)
+## Cursor, Devin Desktop, Copilot, Antigravity, Kiro, Cline, Codex (5 minutes)
 
-1. Copy the bundle to `docs/operant/` in your repo, or install it with `npx skills add`.
+1. Install the bundle with `npx skills add makesupply/operant` where the tool reads skills natively (most now do; the table in [adaptations/other-ides.md](adaptations/other-ides.md) lists the directories), or copy it to `docs/operant/` in your repo.
 2. Put the single-file edition, [dist/single-file.md](dist/single-file.md), into your rules location. The table of locations by tool is in [adaptations/other-ides.md](adaptations/other-ides.md); Codex CLI has its own guide in [adaptations/codex.md](adaptations/codex.md).
 3. Verify with a fresh session, same question as above.
 

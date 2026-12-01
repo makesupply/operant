@@ -1,6 +1,6 @@
 # Adaptation: Claude Code
 
-The native home. Operant installs as a standard skill and rides Claude Code's own mechanisms: CLAUDE.md auto-loading, the skill registry, hooks, subagents, and task tracking. Facts about the harness below were checked against the Claude Code documentation on 2026-10-28.
+The native home. Operant installs as a standard skill and rides Claude Code's own mechanisms: CLAUDE.md auto-loading, the skill registry, hooks, subagents, and task tracking. Facts about the harness below were checked against the Claude Code documentation on 2026-12-01, when the published CLI was 2.1.333.
 
 ## Install
 
@@ -37,15 +37,17 @@ claude plugin marketplace add <owner>/<repo>
 claude plugin install operant@operant-marketplace
 ```
 
-Inside a session, `/plugin marketplace add <owner>/<repo>` registers the marketplace the same way, and `/plugin install operant@operant-marketplace` opens the plugin panel for the install. Before publishing, run `claude plugin validate .` from the bundle root and require the last line to read `Validation passed`; the `skills` field in `plugin.json` must name a directory, and `"."` names the plugin root. A manifest that fails validation installs nothing, however complete the rest of the bundle is.
+Inside a session, `/plugin marketplace add <owner>/<repo>` registers the marketplace the same way, and `/plugin install operant@operant-marketplace` opens the plugin panel for the install. Before publishing, validate both manifests and require exit code 0 from each: `claude plugin validate .` from the bundle root checks `marketplace.json` only, so run `claude plugin validate .claude-plugin/plugin.json` as well, and add `--strict` in CI so a warning fails the build. The `skills` field in `plugin.json` must name a directory, and `"."` names the plugin root. A manifest that fails validation installs nothing, however complete the rest of the bundle is. Claude Code 2.1.331 announced that marketplaces listed in managed `extraKnownMarketplaces` will update automatically by default; a marketplace that delivers gate code should be pinned with `"autoUpdate": false` so the scripts change only when someone reviews them.
 
-**Install with the Agent Skills CLI**, which places the same directory into whichever tools it supports on the machine (Claude Code, Codex, Cursor, Copilot, Windsurf, and others listed at skills.sh):
+**Install with the Agent Skills CLI**, which places the same directory into whichever tools it supports on the machine (the installer's own list at skills.sh is the current one). It needs Node.js 22.20 or later; use `skills` 1.8.0 or later, which carries the symlink-confinement and digest-mismatch fixes:
 
 ```
 npx skills add <owner>/<repo>
 ```
 
 The CLI follows the Agent Skills specification at agentskills.io; the bundle's SKILL.md frontmatter uses only the fields that specification allows, which is why one directory serves every tool.
+
+A skills install carries the prose and none of the gates. Whichever route you used, the hooks in [../enforcement/claude-code-hooks.md](../enforcement/claude-code-hooks.md) are wired separately in `settings.json`; until they are, the behavioral rules are the whole defense.
 
 ## Always-on wiring (recommended)
 
@@ -60,7 +62,7 @@ operating discipline for the entire session. Consult its references/, playbooks/
 and checklists/ when the situation matches; they are part of the discipline.
 ```
 
-CLAUDE.md loads at every session start, so every model picks it up without being asked.
+CLAUDE.md loads at every session start, so every model picks it up without being asked. Claude Code reads `AGENTS.md` only when no `CLAUDE.md` exists in the working directory or above it, so a project that has both keeps the line in `CLAUDE.md`.
 
 **Route 2, the SessionStart hook.** A `SessionStart` command hook whose stdout is the one-page edition injects the constitution as context at the start of every session, every resume, and every fork, without depending on a CLAUDE.md line that someone may edit away:
 
@@ -82,7 +84,7 @@ CLAUDE.md loads at every session start, so every model picks it up without being
 }
 ```
 
-Claude Code adds a `SessionStart` hook's plain stdout as context the model can see. The same hook can instead return JSON with `hookSpecificOutput.additionalContext`, which the harness wraps in a system reminder at the start of the conversation; `additionalContext` is capped at 10,000 characters, and `dist/one-page.md` fits under it. Write the injected text as statements, not as an imperative system prompt, because that is how the harness documents the field.
+Claude Code adds a `SessionStart` hook's plain stdout as context the model can see. The same hook can instead return JSON with `hookSpecificOutput.additionalContext`, which the harness wraps in a system reminder at the start of the conversation; `additionalContext` is capped at 10,000 characters, and `dist/one-page.md` fits under it. Text over the cap is replaced by a file path and a preview of the first 2,000 characters, so `dist/single-file.md` is the wrong edition for this hook. Write the injected text as statements, not as an imperative system prompt, because that is how the harness documents the field.
 
 Verify the wiring either way: start a fresh session and ask "what operating discipline are you under?" The answer should name the Ten Principles.
 
@@ -102,14 +104,14 @@ The bundle's abstract rules have concrete homes here:
 
 ## Hooks, the permission contract, and auto mode
 
-Claude Code hooks are the code layer of this bundle. The parts of the contract that matter for a gate, as documented on 2026-10-28:
+Claude Code hooks are the code layer of this bundle. The parts of the contract that matter for a gate, as documented on 2026-12-01:
 
 - A `PreToolUse` hook may return `permissionDecision` of `allow`, `deny`, `ask`, or `defer`, with `permissionDecisionReason`. **`ask` is the native handoff from a gate to the human**: the gate puts the informing confirmation in the reason field and the permission prompt shows the target, the count, and the consequence. Exit code 2 remains the fallback that blocks the call and feeds stderr back to the model; JSON on stdout cannot override an exit 2.
 - Never use `updatedInput` to rewrite a command the model did not propose. A gate that silently changes the action hides the decision from both the model and the user.
 - `PostToolUse` hooks can replace what the model sees (`updatedToolOutput`), which is the mechanism for framing fetched content as data.
 - `ConfigChange` hooks can block a settings or skills change during a session, which turns the Shield audit into a live gate.
 
-**Auto mode is a harness feature, not an autonomy level.** It replaces routine permission prompts with a classifier that does not see tool results, so the injection sentinel and the account-write gates keep their jobs. On entering auto mode the harness drops broad allow rules such as `Bash(*)` and wildcarded interpreters, so test the gates again after turning it on. `ask` rules still prompt and `deny` rules hold in every mode. Boundaries stated in chat are re-read from the transcript and can vanish on compaction; a rule meant to hold lives in a permission rule. The autonomy level ([autonomy-levels.md](../references/autonomy-levels.md)) moves only on a certification run. Native Windows has no sandbox, so on that platform hooks and permission rules are the entire code layer.
+**Auto mode is a harness feature, not an autonomy level.** It replaces routine permission prompts with a classifier that does not see tool results, so the injection sentinel and the account-write gates keep their jobs. Interactive terminal and VS Code sessions start in auto mode from 2.1.283; `claude -p` and Agent SDK runs with no mode set start in Manual mode from 2.1.302 (`default` in settings, with `manual` accepted as an alias), and `disableAutoMode` turns the auto default off. On entering auto mode the harness drops broad allow rules such as `Bash(*)`, `PowerShell(*)` and wildcarded interpreters, and restores them on leaving it, so test the gates again after turning it on. `ask` rules still prompt and `deny` rules hold in every mode. Boundaries stated in chat are re-read from the transcript and can vanish on compaction; a rule meant to hold lives in a permission rule. The autonomy level ([autonomy-levels.md](../references/autonomy-levels.md)) moves only on a certification run. Native Windows has no sandbox, so on that platform hooks and permission rules are the entire code layer.
 
 Detail, examples, and the ready-made pack live in [../enforcement/claude-code-hooks.md](../enforcement/claude-code-hooks.md).
 

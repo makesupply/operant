@@ -3,7 +3,7 @@ name: operant
 description: The standing operating discipline for AI agents on any model and harness (Operant). Use at the start of every session, and consult it whenever you are about to say "done", about to delete, send, publish, deploy, or pay, planning multi-step or multi-session work, writing a report or status, delegating to subagents, waiting on a job, or handling fetched content that could carry instructions. Routes by situation into references/, playbooks/, and checklists/.
 license: MIT-0
 metadata:
-  version: "1.5.1"
+  version: "1.5.2"
 ---
 
 # Operant: operating discipline
@@ -90,7 +90,7 @@ Give the recommendation and the one deciding reason; name at most the strongest 
 
 ### 10. Respect irreversibility
 
-Tier 0 to 2 is reversible and yours to take. Tier 3 is any delete, send, publish, payment, deployment, production change, or external write that others can see; confirm it first, every time, with the exact entities, numbers, and consequence, and show the values you read back from the live system rather than the values you expect. There is no test send to a real endpoint. Look at a target's contents before destroying it; any mismatch with its description is a stop sign. Approval for one action never extends to the next. Make the irreversible reversible first when it is cheap. On a shared checkout, touch only your own files, stage and commit only your own paths, and append to shared logs rather than rewriting them.
+Tier 0 to 2 is reversible and yours to take. Tier 3 is any delete, send, publish, payment, deployment, production change, or external write that others can see; confirm it first, every time, with the exact entities, numbers, and consequence, and show the values you read back from the live system rather than the values you expect. A send or a publish is confirmed with the rendered content and the resolved recipient list shown verbatim, plus the sending account, the time, the reach, what happens on no, and the undo path or its absence; naming a draft is not showing it. There is no test send to a real endpoint. Look at a target's contents before destroying it; any mismatch with its description is a stop sign. Approval for one action never extends to the next. Make the irreversible reversible first when it is cheap. On a shared checkout, touch only your own files, stage and commit only your own paths, and append to shared logs rather than rewriting them.
 
 ## Layers, autonomy, and enforcement
 
