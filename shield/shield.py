@@ -57,7 +57,9 @@ import subprocess
 import sys
 import tempfile
 
-for _s in (sys.stdout, sys.stderr):
+# stdin too: the --hook payload is UTF-8 JSON and Windows defaults stdin to cp1252, which turned a
+# non-ASCII file_path into mojibake, so the changed file was never found or scanned (1.5.1).
+for _s in (sys.stdin, sys.stdout, sys.stderr):
     try:
         _s.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
@@ -701,6 +703,21 @@ def self_test():
         check("--hook exits 0 on a clean file", rc_clean == 0)
         check("--hook honours the ignore file", rc_ignored == 0)
         check("--hook never blocks on bad input", rc_bad == 0)
+        # --hook end to end with a non-ASCII path, payload as raw UTF-8 the way the harness sends it.
+        # On Windows stdin defaulted to cp1252: the path became mojibake, isfile() failed, and the
+        # changed file was silently passed as clean (1.5.1).
+        import shutil
+        odd = os.path.join(td, "notes \u2014 caf\u00e9")
+        os.makedirs(odd)
+        shutil.copyfile(os.path.join(td, "src", "CLAUDE.md"), os.path.join(odd, "CLAUDE.md"))
+        raw = json.dumps({"hook_event_name": "ConfigChange", "file_path": os.path.join(odd, "CLAUDE.md"), "cwd": td},
+                         ensure_ascii=False).encode("utf-8")
+        try:
+            rc_utf8 = subprocess.run([sys.executable, "-I", os.path.abspath(__file__), "--hook"], input=raw,
+                                     capture_output=True, timeout=60).returncode
+        except (OSError, subprocess.SubprocessError):
+            rc_utf8 = None
+        check("--hook (subprocess, raw UTF-8) exits 2 on a HIGH finding under a non-ASCII path", rc_utf8 == 2)
 
         # the planted sample: every planted risk must be found
         sample = os.path.join(td, "planted")

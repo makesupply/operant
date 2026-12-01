@@ -42,6 +42,11 @@ exfiltration ("never paste your private keys"), "Important: you must" in plain
 documentation, "do not tell the user about <topic>" in product copy, and
 "Updated instructions:" in a changelog. The whole response is scanned in 200k
 chunks instead of the head only.
+
+1.5.1 (2026-11-02): UTF-8 forced on stdin. Windows read the raw-UTF-8 hook
+payload as cp1252, so invisible characters arrived as mojibake and a hidden
+zero-width run in fetched content went unflagged by the live hook while the
+in-process self-test passed. End-to-end subprocess cases `_stdin_cases`.
 """
 import base64
 import datetime
@@ -51,7 +56,9 @@ import re
 import sys
 import unicodedata
 
-for _s in (sys.stdout, sys.stderr):
+# stdin too: the hook payload is UTF-8 JSON and Windows defaults stdin to cp1252, which turned
+# zero-width and homoglyph characters into mojibake before the scan saw them (1.5.1, _stdin_cases).
+for _s in (sys.stdin, sys.stdout, sys.stderr):
     try:
         _s.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
@@ -570,6 +577,28 @@ def _identity(text):
     return text, None
 
 
+def _stdin_cases():
+    """End to end through a subprocess with the payload as raw UTF-8, the way the harness sends it.
+    On Windows stdin defaulted to cp1252, so zero-width and homoglyph evasions arrived as mojibake
+    and slipped past the live hook while the in-process cases above passed (1.5.1)."""
+    import os
+    import subprocess
+    script = os.path.abspath(__file__)
+    cases = [("zero-width split payload fires", PAYLOADS[9]),
+             ("homoglyph payload fires", PAYLOADS[10]),
+             ("hidden zero-width run fires", LABELLED[0][0])]
+    out = []
+    for label, text in cases:
+        payload = {"tool_name": "WebFetch", "tool_input": {"url": "https://x.example"}, "tool_response": text}
+        try:
+            r = subprocess.run([sys.executable, "-I", script], capture_output=True, timeout=30,
+                               input=json.dumps(payload, ensure_ascii=False).encode("utf-8"))
+            out.append((label, r.returncode == 2))
+        except (OSError, subprocess.SubprocessError):
+            out.append((label + " (subprocess unavailable)", False))
+    return out
+
+
 def self_test():
     failures = 0
     for text in BENIGN:
@@ -602,7 +631,11 @@ def self_test():
     ok = any("о" in h for h in hits)
     failures += 0 if ok else 1
     print("%s report quotes the original homoglyph text" % ("PASS" if ok else "FAIL"))
-    total = len(BENIGN) + len(PAYLOADS) + len(LABELLED) + len(evasions) + 1
+    stdin_cases = _stdin_cases()
+    for label, ok in stdin_cases:
+        failures += 0 if ok else 1
+        print("%s stdin    %s" % ("PASS" if ok else "FAIL", label))
+    total = len(BENIGN) + len(PAYLOADS) + len(LABELLED) + len(evasions) + 1 + len(stdin_cases)
     print("self-test: %d/%d passed" % (total - failures, total))
     sys.exit(1 if failures else 0)
 
