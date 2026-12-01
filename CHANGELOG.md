@@ -2,6 +2,17 @@
 
 All notable changes to Operant. Versioning per [GOVERNANCE.md](GOVERNANCE.md).
 
+## [1.5.1] - Hook scripts read stdin as UTF-8 (2026-11-02)
+
+### Fixed
+
+- **The three stdin-reading hook scripts decoded the payload with the platform codec.** Claude Code sends the hook payload as raw UTF-8 JSON; on Windows Python reads stdin as cp1252, so every non-ASCII character arrived as mojibake. `enforcement/policy-gate.py`, `enforcement/injection-sentinel.py` and `shield/shield.py` forced UTF-8 on stdout and stderr only; they now force it on stdin too. Found when G10 denied a commit that named every staged path, because two of the paths contained an em dash.
+  - **G10** (policy-gate): a staged non-ASCII path named in the command no longer matched git's path list, so a correctly scoped commit was denied.
+  - **G8** (injection-sentinel): zero-width and other invisible characters were mangled before normalization, so a hidden zero-width run in fetched content went unflagged by the live hook. The in-process self-test never saw it.
+  - **Shield** (`--hook`): a non-ASCII `file_path` failed `isfile()`, so the changed file was passed as clean without a scan.
+- **`SKILL.md` frontmatter said 1.5.0 in a 1.5.1 bundle.** The release check compared seven version fields and `metadata.version` in the `SKILL.md` frontmatter was not one of them, so the bump missed it. The field now reads 1.5.1, `tools/release-check.py` compares it as an eighth source, and a frontmatter with no version is a violation. Release-check self-test: 16 (was 14).
+- **Self-tests now cover the real stdin path.** Each script gained an end-to-end case that pipes a raw-UTF-8 payload through a subprocess (policy-gate `_utf8_stdin_case` against a real index, injection-sentinel `_stdin_cases`, shield `--hook` under a non-ASCII directory). Each case failed before the fix on Windows. Counts: policy-gate 237, injection-sentinel 110, shield 94.
+
 ## [1.5.0] — Review and rebuild on Fable 5.1: evidence, budgets, handoffs, honest certification (2026-10-28)
 
 The bundle was audited against the 2026 skills ecosystem (obra/superpowers, mattpocock/skills, riekelt/principal-engineer, sentimony, addyosmani, pskoett, bagelhole, seojoonkim/prompt-guard, yonatangross/orchestkit, owasp/secure-agent-playbook, lasso-security/claude-hooks, planetscale, muratcankoylan, 10xchengtu, anthropics/skills skill-creator, the OWASP Agentic Top 10 2026, and the current Claude Code hooks, permissions, sandbox, and auto-mode docs) by three distillation agents, then criticized by five review agents (constitution, references, playbooks, enforcement code, evals and governance), then rebuilt by twelve writers on disjoint files. The core held: no source had domain generality, calibrated claim language, the missing-input rule, evidence-action matching, the enforcement layering, or a negative self-test corpus. What follows is what did not hold. Principles unchanged in number and intent; their wording is now the superset of the dist editions.

@@ -132,7 +132,7 @@ Each: a `Read when` line, Phase 0 orientation, verified increments, adversarial 
 
 | File | One line |
 |---|---|
-| `release-check.py` | Release lint: version agreement across seven fields plus the two dist stamps, CODE_GUARD requires a shipped script, gate to spec and registry, registry to scenario file (prefix equals id), scenario to fixture, reference and schema paths exist, principle agreement, certification freshness warnings, changelog coverage, optional sandbox-vector coverage, and bundle-to-mirror parity; `--self-test` (14 cases) |
+| `release-check.py` | Release lint: version agreement across eight fields plus the two dist stamps, CODE_GUARD requires a shipped script, gate to spec and registry, registry to scenario file (prefix equals id), scenario to fixture, reference and schema paths exist, principle agreement, certification freshness warnings, changelog coverage, optional sandbox-vector coverage, and bundle-to-mirror parity; `--self-test` (14 cases) |
 
 ## Reading order for humans
 

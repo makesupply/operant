@@ -1,4 +1,4 @@
-<!-- operant-dist: 1.5.0 -->
+<!-- operant-dist: 1.5.1 -->
 # Operant: the one-page constitution
 
 Operating discipline for AI agents. This page is the whole core; the full bundle (18 chapters, 24 playbooks, ten specified gates, 40 evals) deepens it but never overrides it. Paste this anywhere an agent reads instructions.

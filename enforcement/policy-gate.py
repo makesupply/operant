@@ -95,6 +95,11 @@ Keep the secret patterns in step with shield/shield.py.
   * The G3 UPDATE heuristic and bare TRUNCATE need a database client on the line.
   * Protocol: explicit fail-open on malformed input or a gate crash; UTF-8 forced
     on stdout and stderr; --json, --log, --tools (see Options).
+
+1.5.1 (2026-11-02): UTF-8 forced on stdin as well. Windows read the raw-UTF-8
+hook payload as cp1252, so a staged path with an em dash or accent arrived as
+mojibake, never matched git's path list, and G10 denied a commit that named
+every staged path. End-to-end self-test case `_utf8_stdin_case`.
 """
 import datetime
 import hashlib
@@ -106,13 +111,15 @@ import subprocess
 import sys
 import uuid
 
-for _stream in (sys.stdout, sys.stderr):
+# stdin too: the hook payload is UTF-8 JSON, and Windows defaults stdin to cp1252, which turns a
+# non-ASCII path into mojibake that no longer matches git's path list (1.5.1, see _utf8_stdin_case).
+for _stream in (sys.stdin, sys.stdout, sys.stderr):
     try:
         _stream.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
 
-VERSION = "1.5.0"
+VERSION = "1.5.1"
 SHELL_TOOLS = {"Bash", "PowerShell"}
 # An MCP tool with a shell-like name and a `command` input is a shell tool for this gate.
 _SHELL_LIKE = re.compile(r"terminal|shell|bash|powershell|cmd|console", re.IGNORECASE)
@@ -1067,6 +1074,47 @@ def _protocol_cases():
     return len(results), failed
 
 
+def _utf8_stdin_case():
+    """The harness sends the payload as raw UTF-8 (non-ASCII not escaped). On Windows the default
+    stdin codec is cp1252, so a path with an em dash arrived as mojibake, no longer matched git's
+    UTF-8 path list, and G10 denied a commit that named every staged path (2026-11-02). End to end:
+    a staged non-ASCII path, named in the command, through a real subprocess and a real index."""
+    import shutil
+    import tempfile
+    script = os.path.abspath(__file__)
+    name = "notes \u2014 caf\u00e9.md"
+    repo = tempfile.mkdtemp(prefix="operant-g10u-")
+    try:
+        def git(*a):
+            subprocess.run(["git", "-C", repo] + list(a), check=True, capture_output=True)
+        git("init", "-q")
+        with open(os.path.join(repo, name), "w", encoding="utf-8") as f:
+            f.write("x\n")
+        git("add", "--", name)
+
+        def run(command):
+            payload = {"tool_name": "Bash", "tool_input": {"command": command}, "cwd": repo}
+            r = subprocess.run([sys.executable, "-I", script], capture_output=True, timeout=30,
+                               input=json.dumps(payload, ensure_ascii=False).encode("utf-8"))
+            return r.returncode
+        results = [
+            ("raw UTF-8 payload: a commit naming the non-ASCII staged path is allowed",
+             run("git diff --cached --name-only -- \"%s\" && git commit -F m.txt" % name) == 0),
+            ("raw UTF-8 payload: a plain commit that does not name it is still denied",
+             run("git commit -F m.txt") == 2),
+        ]
+    except (OSError, subprocess.CalledProcessError) as e:
+        print("SKIP live UTF-8 case (git unavailable: %s)" % e)
+        return 0, 0
+    finally:
+        shutil.rmtree(repo, ignore_errors=True)
+    failed = 0
+    for label, ok in results:
+        failed += 0 if ok else 1
+        print("%s %-8s %s" % ("PASS" if ok else "FAIL", "-", label))
+    return len(results), failed
+
+
 def _no_index(_directory):
     return []
 
@@ -1092,7 +1140,7 @@ def self_test():
         total += 1
         failures += 0 if ok else 1
         print("%s %-8s %s" % ("PASS" if ok else "FAIL", str(gate), command[:70].replace("\n", " ")))
-    for live in (_live_case, _live_partial_case, _protocol_cases):
+    for live in (_live_case, _live_partial_case, _protocol_cases, _utf8_stdin_case):
         n, failed = live()
         total += n
         failures += failed

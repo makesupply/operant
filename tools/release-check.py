@@ -4,8 +4,9 @@
 Checks, in order:
   1. Version agreement: registry/rules.json, enforcement/policy.rules.json,
      .claude-plugin/plugin.json, .claude-plugin/marketplace.json (both fields),
-     evals/eval-runner.py SUITE_VERSION, and the top CHANGELOG.md entry must
-     all name the same version.
+     evals/eval-runner.py SUITE_VERSION, the SKILL.md frontmatter
+     metadata.version, and the top CHANGELOG.md entry must all name the
+     same version.
   2. Compiled editions exist and are current (H7): dist/one-page.md and
      dist/single-file.md each carry the line `<!-- operant-dist: <version> -->`
      naming the bundle version. A compile with no provenance line is stale by
@@ -160,6 +161,17 @@ def check_versions(root: str, violations: list, notes: list):
             violations.append("version: SUITE_VERSION not found in evals/eval-runner.py")
     except Exception as e:
         violations.append("version: cannot read evals/eval-runner.py: %s" % e)
+    # SKILL.md frontmatter (added 1.5.1: the field sat at 1.5.0 through the
+    # 1.5.1 release because nothing compared it).
+    try:
+        fm = re.match(r"\A---\r?\n(.*?)\r?\n---", read_text(root, "SKILL.md"), re.DOTALL)
+        m = re.search(r'^\s+version:\s*"?(\d+\.\d+\.\d+)"?\s*$', fm.group(1), re.MULTILINE) if fm else None
+        if m:
+            versions["SKILL.md (frontmatter metadata.version)"] = m.group(1)
+        else:
+            violations.append("version: no metadata.version found in the SKILL.md frontmatter")
+    except Exception as e:
+        violations.append("version: cannot read SKILL.md: %s" % e)
     if versions and len(set(versions.values())) == 1:
         notes.append("version: all %d sources agree on %s" % (len(versions), next(iter(versions.values()))))
     elif len(set(versions.values())) > 1:
@@ -601,6 +613,7 @@ def _fixture_bundle(root, version="1.5.0"):
     _write(root, ".claude-plugin/marketplace.json", {"metadata": {"version": version}, "plugins": [{"version": version}]})
     _write(root, "CHANGELOG.md", "# Changelog\n\n## [%s] - now\n\n- E1, G1 touched.\n\n## [1.4.3] - before\n\n- old\n" % version)
     _write(root, "evals/eval-runner.py", 'SUITE_VERSION = "%s"\n' % version)
+    _write(root, "SKILL.md", '---\nname: operant\nmetadata:\n  version: "%s"\n---\n\n# Operant\n' % version)
     for rel in DIST_FILES:
         _write(root, rel, "# Operant\n\n<!-- operant-dist: %s -->\n" % version)
     _write(root, "references/a.md", "# a\n")
@@ -646,6 +659,16 @@ def self_test() -> int:
         _write(root, "enforcement/policy.rules.json", pol)
         v, w, n = _run(root)
         total += 1; passed += _assert(any(x.startswith("H1 ") and "missing.py" in x for x in v), "H1: implemented_by naming an absent script is a violation", "\n".join(v))
+
+        # Versions: the SKILL.md frontmatter is a version source
+        root = fresh("skillver")
+        _write(root, "SKILL.md", '---\nname: operant\nmetadata:\n  version: "1.4.3"\n---\n')
+        v, w, n = _run(root)
+        total += 1; passed += _assert(any(x.startswith("version drift") and "SKILL.md" in x and "1.4.3" in x for x in v), "version: a SKILL.md frontmatter behind the bundle is drift", "\n".join(v))
+        root = fresh("skillnover")
+        _write(root, "SKILL.md", "---\nname: operant\n---\n")
+        v, w, n = _run(root)
+        total += 1; passed += _assert(any("no metadata.version" in x for x in v), "version: a SKILL.md frontmatter with no version is a violation", "\n".join(v))
 
         # H7: dist provenance
         root = fresh("h7")
