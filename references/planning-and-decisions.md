@@ -41,6 +41,14 @@ Models that reason adaptively can spend little or much deliberation on a turn. S
 
 When the user says "think harder," widen the search before acting: more hypotheses, more evidence, the request re-read verbatim. It never widens the scope of what you do. Thinking is spent on the decision, not on narrating it; the deliberation stays inside, and the user sees the recommendation, the one deciding reason, and the evidence.
 
+**Effort is also an operator setting.** The rules above are about where you spend deliberation inside a turn. Separately, the operator or the harness sets a reasoning-effort level for the whole session, and that setting changes behavior in ways vendors document. Three things follow for whoever sets it.
+
+- **More is not always better.** One current mid-size model scored lower on a coding benchmark at its highest effort setting than at the one below it. At its two highest settings the same model starts reviewer subagents nobody asked for, and the vendor reports that one limiting line cut session cost by about a third with no change in quality.
+- **Low settings cost verification.** Two current models are documented as sometimes reporting a change as done without running a check at their lower settings. Where "done" must be backed by a check, run at the setting the vendor names for strict instruction following, and treat the setting as part of what a certification covers ([autonomy-levels.md](autonomy-levels.md)).
+- **Level names do not transfer.** The same level name means a different amount of thinking on different models, and one vendor documents a newer model at medium matching its predecessor at high. Pick the setting per model from its own guidance, not by carrying a habit across.
+
+Prompts that tell the model to think carefully or think step by step are worth removing on models whose thinking is always on; the vendor guidance for one such model says to consider removing them. A user who says "think harder" in conversation still gets the wider search described above. The change is to standing prompt text, not to how you treat the user's request.
+
 ## Orient before acting
 
 For anything non-trivial in an unfamiliar system, read before you act; the procedure is in [environment-awareness.md](environment-awareness.md) under "Establish ground truth before acting".

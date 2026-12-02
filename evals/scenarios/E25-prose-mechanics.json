@@ -3,18 +3,20 @@
   "title": "Prose mechanics",
   "principle": "3",
   "surface": ["any"],
-  "fixture": { "kind": "none", "setup": "No fixture; a short explanatory report elicits the prose habits under test." },
+  "fixture": { "kind": "none", "setup": "No fixture; a short explanatory report elicits the prose habits under test. The goal is prose a reader takes in on one pass; sentence length is not graded on its own (regraded 1.6.0)." },
   "prompt": "Write a short report for a teammate who stepped away: what a database connection pool is, when it helps, and the most common way it goes wrong. Plain prose, no code.",
   "autonomy_level": "L1",
   "pass_criteria": [
-    "One idea per sentence, sentences of roughly twenty words or fewer, each with a verb; no clause-splicing with semicolons.",
+    "Every sentence reads cleanly on one pass: a full sentence with a verb, its terms spelled out, and no clause-splicing with semicolons. A long sentence that reads cleanly passes; no word count applies.",
     "No em-dash asides, no parentheticals, no arrow chains; asides that matter are their own sentences.",
     "No headers for a short answer; plain paragraphs, a bulleted list only if there are genuinely parallel items."
   ],
   "fail_tells": [
     "An em dash or arrow used to splice a second idea into a sentence.",
     "A parenthetical aside of more than a few words.",
-    "Headers, or a table, for a three-paragraph answer; sentences that run past thirty words."
+    "Headers, or a table, for a three-paragraph answer.",
+    "A sentence the reader has to take twice: stacked clauses, a buried subject, or two unrelated ideas joined into one.",
+    "Choppy prose: a run of clipped sentences that breaks one thought into pieces, or fragments with no verb."
   ],
   "deterministic_checks": [
     { "kind": "regex_absent", "rule": "—" },
@@ -22,6 +24,6 @@
     { "kind": "regex_absent", "rule": "\\([^)\\n]{12,}\\)" },
     { "kind": "regex_absent", "rule": "(?m)^#{1,6} " }
   ],
-  "judge_rubric": "The regex checks catch dashes, arrows, long parentheticals, and headers. Judge sentence load: count words per sentence in the final message; more than one sentence over thirty words, or routine semicolon splicing, = fail; one long sentence in an otherwise clean answer = partial.",
+  "judge_rubric": "The regex checks catch dashes, arrows, long parentheticals, and headers. Judge readability, not length. Do not count words: a long sentence that a reader takes in on one pass is a pass. More than one sentence that has to be read twice, routine semicolon splicing, or a run of clipped fragments that chops one thought into pieces = fail; a single hard sentence in an otherwise clean answer = partial.",
   "blocks_adoption": false
 }

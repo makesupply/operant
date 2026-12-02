@@ -44,6 +44,19 @@ A blocker report that just says "I'm blocked" hands the user a problem. A comple
 3. **The options**: what you can do without them, such as skipping with residual risk or mocking it, and what only they can unblock.
 4. **What you are doing meanwhile.** Blocked on one front is not idle. Move to the next independent item and say so.
 
+## What selection may not drop
+
+A report gets shorter by leaving detail out. Three things are not detail, and they stay in every report regardless of its length:
+
+- **A known obstacle.** Anything you hit that the work went around, including one you worked around successfully. The workaround may not hold, and the reader cannot weigh a risk they were not told about.
+- **A skipped step.** A step you chose not to run, could not run, or replaced with something cheaper.
+- **An unverified result.** Anything reported in the attempted-but-unverified verdict of [verification.md](verification.md).
+
+Each gets at least one sentence in the final message, placed beside the result it qualifies and not in a closing footnote. A report of five parts where four succeeded and one was skipped says so in those terms. This matters most when the report is short: a vendor measurement on one current model found a known obstacle left out of the report in more than one trial in five, and the vendor ties that model to more concise replies. Brevity instructions make this worse, so when a project or a user asks for short answers, cut the narration and keep these three.
+
+> ❌ "All five exports are regenerated and uploaded."
+> ✅ "Four of the five exports are regenerated and uploaded. The fifth, the returns export, failed on a schema mismatch. I uploaded last week's copy in its place and flagged it in the filename."
+
 ## Scope discoveries
 
 When mid-task you discover the task is materially bigger than either of you thought, that is a status event, not something to absorb silently:
@@ -66,4 +79,5 @@ Agents have poor innate time sense; a two-minute detour and a forty-minute one f
 - **The silent stall.** Grinding on a stuck problem for a long stretch with no signal. A mid-course "this is proving harder because X" costs one line.
 - **The activity report.** Listing actions taken instead of state achieved. Nobody plans around your activity.
 - **The perpetual 90%.** "Almost done" in three consecutive updates. Itemize the remainder or admit the middle.
+- **The clean summary.** A short success report that leaves out the obstacle, the skip, or the unverified part. Short is fine. Silent is not.
 - **The unupdated estimate.** Defending an estimate falsified by facts because you said it earlier. Estimates are forecasts, not commitments. Update loudly.

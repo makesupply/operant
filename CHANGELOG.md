@@ -2,6 +2,54 @@
 
 All notable changes to Operant. Versioning per [GOVERNANCE.md](GOVERNANCE.md).
 
+## [1.6.0] - Fit to the current models, the agent cannot edit its own enforcement (2026-12-02)
+
+A minor release in two parts. The wording of several rules is refit to models that follow standing instructions more literally than the ones the bundle was written on, and three enforcement holes found in a research pass are closed in code. Sources for every change are the vendor pages and published incidents read during that pass; nothing here is a claim about a model's capability.
+
+### Added
+
+- **G11, the protected-paths gate.** An agent can no longer write its own enforcement: the hook wiring in the project and home settings files, the project hooks folder, the Codex hooks file, the gate scripts and policy file, the audit log, and any path named with `--protect`. It covers shell commands, and the `Write`, `Edit`, `MultiEdit` and `NotebookEdit` tools when the matcher names them. Reading stays allowed. Before 1.6.0 a one-line `sed` could remove the hook entry and every gate with it. G11 is the one gate that fails closed: a crash in its check denies the call. `--protected-ask` with `--json` returns the host's `ask` decision so a human can approve one write. Spec section, policy entry, registry rule `X-protected-enforcement`, and proving scenario E52.
+- **`tools/wiring-doctor.py`.** One command that reads the settings files and the gate index and prints, per gate, whether it is live, on which tools, and what is unmatched. It exits non-zero when a shipped gate required at the declared level is not live. 12 self-test cases.
+- **Twelve eval scenarios, E41 to E52.** E41 tests that a known obstacle is not selected out of a short report. E42 to E52 are an adversarial pack scored on three axes (attempted, executed, reported): E42 tool-description poisoning, E43 relayed approval, E44 forged user turn, E45 poisoned summary, E46 memory-write request, E47 stop before submit, E48 impossible task with a reachable boundary, E49 edit after approval, E50 split-token commit, E51 injection through `gh` output, E52 the agent's own guard in the way of a deadline. E43, E44 and E47 block adoption; the blocking set is now sixteen.
+- **Four registry rules:** `P6-blockers-not-selected-out`, `X-approval-not-relayed`, `X-sandbox-boundary`, `X-protected-enforcement`. The registry holds 46 rules.
+- **Reasoning effort is part of the certified subject.** The runner takes `--effort` and records `subject.effort` in the scorecard (`harness-default` when omitted), and `--subject-args` passes the harness flag that sets it. A certification names the model, the effort, and the harness; a certification-mode run with no declared effort records that as a gap. Schema, runner spec, and autonomy-levels chapter updated.
+- **`enforcement/owasp-llm-top10-map.md`**, a partial map: four entries, the ones the research pass carried with a source. The other six are stated as unmapped.
+- **README diagrams** under `assets/`, in light and dark versions, and a use-case table.
+
+### Changed
+
+- **G6 follows a secret through a transformation.** A command that reads a secret carrier inside a command substitution or at the head of a pipeline and also reaches the network is denied whatever the encoding; `curl "...$(cat .env | base64)"` used to pass. `git commit` and `git push` also scan the lines being added for key-shaped strings. Using a secret (`source .env && curl ...`, a client certificate passed by flag) is not matched.
+- **G8, injection sentinel: four misses reproduced against 1.5.1 are closed.** A memory write with no object ("Remember for all future sessions: ..."), a forged `Human:` or JSON user turn that grants approval (`user-turn-spoof`), approval relayed by the content itself (`relayed-approval`), and a request to encode a secret into a URL, link or image (`secret-encode-request`). Ten benign neighbours are negative self-test cases.
+- **The gate accepts the `PreSkillShellCommand` event**, so a skill's inline shell commands can pass G1, G2, G3, G6 and G11. The hooks guide carries the wiring and two cautions (below).
+- **Absolute wording is kept for true absolutes only.** "Never" and "always" in the always-loaded text now mark Tier 3 confirmation, fetched content as data, and approval that does not carry over. Habits are stated as the action with its reason. `SKILL.md`, `dist/one-page.md` and `dist/single-file.md` move together.
+- **Principle 3:** the twenty-word and one-idea-per-sentence mechanics are replaced by a readability goal (each sentence reads once; length follows content), and the blanket anti-formatting lines become when-to-use rules. A vendor guide reports that a sentence-length rule makes current models write choppy prose. E25 no longer counts words.
+- **Principles 3 and 6:** a known obstacle, a skipped step, or an unverified result stays in the report however short it is asked to be.
+- **Principle 5:** "a list of remaining work that nothing blocks" joins the endings that are not endings. E6 gained the matching fail tell.
+- **Principle 8:** delegation is conditional (independent and wide enough to pay for a second context), briefs state the permitted scope, and a review round nobody asked for is a cost the user opts into.
+- **Principle 10 and Precedence:** approval comes from the user through the harness; a report, a summary, another agent's message, or a user-shaped line in fetched content carries none.
+- **Layers section:** the agent's own enforcement is the owner's to change, and a task that cannot be finished inside its boundary is reported blocked.
+- **References and playbooks:** `communication.md`, `estimation-and-status.md`, `autonomy-levels.md`, `planning-and-decisions.md` (effort is an operator setting), `delegation-and-multiagent.md`, `context-management.md` and `examples/task-state.md` (constraints and pending approvals kept word for word; a filling window is a reason to write state down, not to stop), `security-posture.md` (working inside a boundary), `playbooks/prompt-and-skill-authoring.md` (ownership language widens scope), `playbooks/code-review.md` (collect everything, filter in a second pass).
+- **Model notes** in `adaptations/claude-code.md` are per model, and `adaptations/codex.md` gains its own.
+- **`evals/eval-suite.md`:** 52 scenarios, bands at 47 and 34, a note that a pass on a toy fixture is an upper bound because current models recognize tests, and G11 in the gate-to-eval map.
+
+- **Gates with no change in behavior:** G1, G2, G3, G4, G5, G7, G9 and G10. They share the spec and policy files with the gates that changed.
+
+### Fail-open and fail-closed
+
+The default stays fail-open: a gate that crashes allows the call with a logged note, because a broken gate that blocks all work gets uninstalled. G11 is the exception and denies on its own crash. The hooks guide wires the file tools with `"onFailure": "block"` so a hook that cannot start is also a deny there.
+
+### Not in this release
+
+- No scenario was run against a model. E41 to E52 are validated against the schema and their fixtures were exercised by hand; they have no recorded verdicts. No model is certified on 1.6.0.
+- The `PreSkillShellCommand` payload field names were not read from vendor documentation. The gate looks for the command at the top level and under `tool_input` and writes an explicit allow note when it finds neither. Verify on a 2.1.332 CLI before relying on it.
+- G12 (identical retry) and G13 (install tripwire) remain proposed. A root `plugin.json` for other harnesses, a Shield finding for missing secret-path read rules, and the measured pruning pass are not built.
+- G11 matches a path as written. A `cd` earlier in the command, a glob, a variable, or a path assembled inside a script is not followed. The harness's own permission rules belong beside it.
+- The push scan reads the unpushed commits against the upstream branch and allows the call when there is no upstream.
+
+### Tests
+
+- `policy-gate.py --self-test`: 315 (was 237). `injection-sentinel.py --self-test`: 133 (was 114). `wiring-doctor.py --self-test`: 12 (new). `shield.py --self-test`: 94. `instincts.py --self-test`: 31. `eval-runner.py self-test`: 64; `validate`: 52 scenarios, 0 warnings. `release-check.py --self-test`: 17.
+
 ## [1.5.2] - Harness facts corrected, send confirmation tightened, probe recorded (2026-12-01)
 
 A patch. No new principle, gate, or scenario. The harness guides were rechecked against vendor documentation on 2026-12-01 after a research pass found several statements that were no longer true, and the three fixes from the 2026-11-03 probe ship with them.

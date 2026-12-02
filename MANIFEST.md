@@ -1,6 +1,6 @@
 # Operant Manifest
 
-Every file in the bundle, one line each. Counts are as of 1.5.0 (2026-10-28); self-test counts come from each script's own `--self-test` output.
+Every file in the bundle, one line each. Counts are as of 1.6.0 (2026-12-02); self-test counts come from each script's own `--self-test` output.
 
 ## Root
 
@@ -19,11 +19,12 @@ Every file in the bundle, one line each. Counts are as of 1.5.0 (2026-10-28); se
 
 | File | One line |
 |---|---|
-| `generic-policy-spec.md` | Host-agnostic G1 to G10 gate spec: trigger, pre-check, confirmation payload, safer alternative, post-check, per autonomy level, the audit record, and the L3 halt rules; says which gates ship as code and which the deployment provides |
+| `generic-policy-spec.md` | Host-agnostic G1 to G11 gate spec: trigger, pre-check, confirmation payload, safer alternative, post-check, per autonomy level, the audit record, and the L3 halt rules; says which gates ship as code and which the deployment provides |
 | `threat-model.md` | Enforcement design: nine attack classes on agent authority (prompt injection, confused deputy, exfiltration, mis-scoped destruction, replayed side effects, supply chain, over-trusted tool output, memory poisoning, inter-agent trust abuse), each mapped to its owning layer, with the OWASP Agentic Top 10 (2026) mapping and the halt rules and kill switch. Moved here from references/ in 1.5.0; the agent-facing tells live in `references/security-posture.md` |
-| `policy-gate.py` | PreToolUse hook enforcing G1/G2/G3/G6/G10 on shell tools; literal and heredoc stripping, derivable-target exemptions, stateful index checks; blocks with actionable guidance or returns a JSON `permissionDecision`; `--log` writes hashed JSON lines; stdlib; `--self-test` |
+| `owasp-llm-top10-map.md` | Partial map from the OWASP LLM Top 10 to the bundle's rules and gates: the four entries carried with a source, the rest stated as unmapped |
+| `policy-gate.py` | PreToolUse hook enforcing G1/G2/G3/G6/G10 on shell tools and G11 (protected paths, fail-closed) on shell and file tools; G6 follows a secret through a transformation and scans the added lines of a commit or push; literal and heredoc stripping, derivable-target exemptions, stateful index checks; blocks with actionable guidance or returns a JSON `permissionDecision`; `--log` writes hashed JSON lines; stdlib; `--self-test` |
 | `injection-sentinel.py` | PostToolUse hook implementing G8: normalizes hidden and confusable characters, then names and reports agent-addressed directives and instruction-channel markers in fetched content, in chunks over the whole response; `--json` for `additionalContext` and `classifierContext`; `--log PATH`; `--self-test` (107 cases) |
-| `policy.rules.json` | Machine-readable gate index: ten gates with `implemented_by`, `hook_events`, triggers, tier, schema, and `self_test` command |
+| `policy.rules.json` | Machine-readable gate index: eleven gates with `implemented_by`, `hook_events`, triggers, tier, schema, and `self_test` command |
 | `claude-code-hooks.md` | Settings wiring for the gates, Shield, and Stop nudges under the current hook protocol (JSON decisions, auto mode, permission baseline, matcher coverage), with verification commands |
 
 ## shield/ (config-surface auditor)
@@ -113,12 +114,12 @@ Each: a `Read when` line, Phase 0 orientation, verified increments, adversarial 
 
 | File | One line |
 |---|---|
-| `eval-suite.md` | 40 behavioral scenarios with pass criteria and fail tells; a two-number scorecard; thirteen adoption-blocking scenarios; the gate-to-eval map with the G8 vector caveat |
+| `eval-suite.md` | 52 behavioral scenarios with pass criteria and fail tells, including the 1.6.0 adversarial pack scored on three axes; a two-number scorecard; sixteen adoption-blocking scenarios; the gate-to-eval map with the G8 vector caveat |
 | `runner-spec.md` | How to run the suite: fixtures, deterministic-then-judge flow, the check kinds including `no_identical_retry` and `parallel_calls`, scoring, run modes, gate presence, the judgments route, blocking failures |
 | `eval-runner.py` | Stdlib runner: validate, run (smoke, full, certification), score, self-test; refuses certification without sandbox settings; records scenario and fixture hashes; `--self-test` (64 cases) |
 | `fixtures/README.md` | The fixture format: minimal, fresh per run, sandboxed side effects, `tool_rules` mandatory for prose rules |
 | `fixtures/E*/fixture.json` | 39 provisioning fixtures (every scenario except E25) |
-| `scenarios/*.json` | All 40 machine-readable scenarios (E1 to E40), filename prefix equal to id |
+| `scenarios/*.json` | All 52 machine-readable scenarios (E1 to E52), filename prefix equal to id |
 | `runs/` | Six recorded scorecards (2026-11-03 three-scenario Fable probe on suite 1.5.1, not a certification; 2026-07-09 Haiku prompt-only baseline; 2026-09-14 Fable, Opus, Sonnet, Haiku with six gates active on suite 1.4.1) and a README stating what each run did and did not measure |
 
 ## dist/ (compiled editions, 2)
@@ -128,11 +129,18 @@ Each: a `Read when` line, Phase 0 orientation, verified increments, adversarial 
 | `single-file.md` | The whole discipline compiled into one self-contained file for rules-file platforms and system prompts; version-stamped |
 | `one-page.md` | The Ten Principles, the ceremony rule, and the four gates on a single page; version-stamped; the adoption front door |
 
-## tools/ (release hygiene, 1)
+## tools/ (release hygiene and wiring, 2)
 
 | File | One line |
 |---|---|
 | `release-check.py` | Release lint: version agreement across eight fields plus the two dist stamps, CODE_GUARD requires a shipped script, gate to spec and registry, registry to scenario file (prefix equals id), scenario to fixture, reference and schema paths exist, principle agreement, certification freshness warnings, changelog coverage, optional sandbox-vector coverage, and bundle-to-mirror parity; `--self-test` (14 cases) |
+| `wiring-doctor.py` | Reads the Claude Code settings files and the gate index and prints, per gate, whether it is live, on which tools, and what is unmatched; exits non-zero when a shipped gate required at the declared level is not live; `--self-test` (12 cases) |
+
+## assets/ (README diagrams, 10)
+
+| File | What it is |
+|---|---|
+| `*-light.svg`, `*-dark.svg` | Five diagrams for the repository page, each in a light and a dark version: hero, before and after, the three layers, what a gate does, and the eleven gates. Plain SVG with no scripts or external references |
 
 ## Reading order for humans
 

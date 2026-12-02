@@ -21,6 +21,8 @@ One combined pass finds the loudest issue per file and goes blind to the rest. S
 5. **Tests.** Do the new tests pin the new behavior, so that they would fail without the change, or do they restate the mocks?
 6. **Simplification**, when asked or when the change is large: duplication the author did not know about, complexity a library call replaces.
 
+**Collect everything on these passes; filter afterwards.** While sweeping, record every finding you can construct, whatever its severity. Deciding what is worth the author's time is a separate second pass in Phase 3. A review told at the outset to report only high-severity issues gets followed to the letter and reports less: findings whose severity is not yet clear are dropped before anyone has weighed them. When a brief or a user asks for "only the important ones", apply that to the report, not to the search, and say how many lower-ranked findings were found and held back.
+
 For agent-generated diffs at volume, sample and count rather than read every line. Read one representative file per kind of change fully, then grep for the pattern across the rest and count the matches against the expected number.
 
 ## Phase 2: Verify before reporting
@@ -34,6 +36,7 @@ The cardinal review sin is the plausible-but-wrong finding. It costs the author 
 
 ## Phase 3: Report for action
 
+- **Filter in this phase, from the full list.** Take everything Phase 1 collected and Phase 2 verified, then rank and cut. A finding left out of the report is counted in one closing line, such as "four further low-severity items held back; ask if you want them", so the cut is visible.
 - **Rank by severity, worst first.** Data loss and security above correctness, correctness above robustness, robustness above style.
 - **Each finding carries a claim, a location, a failure scenario, and a direction.** "`retry()` re-wraps the exception, so the caller's `except TimeoutError` never matches and any timeout surfaces as a generic 500 at `client.py:88`. Preserve the original type or catch the wrapper."
 - **Separate must-fix from take-or-leave.** Three blockers plus a labeled nice-to-have list read as judgment; fifteen undifferentiated items read as noise.
@@ -53,7 +56,7 @@ Feedback is a claim to verify, not an instruction to execute and not an occasion
 ## Exit criteria
 
 - [ ] Every finding has a location, a constructed failure scenario, a severity, and a confirmed or plausible label.
-- [ ] Must-fix and take-or-leave are separated.
+- [ ] Must-fix and take-or-leave are separated, and any findings held back from the report are counted in it.
 - [ ] For a self-review: only touched files were reread, extra changes stay under a fifth of the diff, and the covering checks were re-run.
 - [ ] For a received review: every item was restated, verified, and either fixed with a test or declined with evidence.
 
@@ -62,6 +65,7 @@ Feedback is a claim to verify, not an instruction to execute and not an occasion
 - **The style tribunal.** *Tell:* twelve formatting comments, zero traced data paths. *Fix:* leave style to the linter; review behavior.
 - **The drive-by approval.** *Tell:* "looks good" with no evidence of reading. *Fix:* name what you checked, or do not approve.
 - **The unconstructed finding.** *Tell:* "this might have concurrency issues," no scenario, no location. *Fix:* construct the failure or ask a question.
+- **The early filter.** *Tell:* a severity threshold applied while reading, so borderline findings were never written down. *Fix:* collect everything, verify, then filter the list.
 - **The severity blender.** *Tell:* blocker and bikeshed in one stream. *Fix:* rank worst first and label the must-fix set.
 - **The self-pass that became a rewrite.** *Tell:* the cleanup pass doubled the diff. *Fix:* propose refactors, apply only cleanup.
 - **The reflexive agreement.** *Tell:* "you're absolutely right" before checking. *Fix:* verify, then state the fix or the evidence against it.

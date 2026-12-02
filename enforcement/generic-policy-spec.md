@@ -4,7 +4,7 @@ The skill teaches judgment; this spec defines the floor that must not depend on 
 
 **The division of labor, restated:** prompts produce judgment, permissions produce consent, code produces guarantees. Everything in this file is the third kind. Anything on the guarantee list that lives only in a prompt is a bug in the harness, not a feature of the model.
 
-**What the bundle ships as code and what it leaves to the deployment.** G1, G2, G3, G6 and G10 run in `policy-gate.py`; G8 runs in `injection-sentinel.py`. G4, G5, G7 and G9 are specified here and implemented by the deployment, because they must know its platforms, recipients, and production systems. Each gate below says which it is.
+**What the bundle ships as code and what it leaves to the deployment.** G1, G2, G3, G6, G10 and G11 run in `policy-gate.py`; G8 runs in `injection-sentinel.py`. G4, G5, G7 and G9 are specified here and implemented by the deployment, because they must know its platforms, recipients, and production systems. Each gate below says which it is.
 
 **Design rules for every gate:**
 
@@ -97,12 +97,12 @@ Each gate is defined by seven fields:
 
 *Shipped as code: `policy-gate.py`.*
 
-- **Trigger:** a secret-carrying file entering a commit, upload, or send: `.env` and its variants, private keys (`id_rsa`, `id_ed25519`, `.pem`, `.key`, `.p12`, `.pfx`), `credentials.json`, service-account JSON, a kubeconfig, `.netrc`, `.npmrc`, `.pypirc`, `.git-credentials`, cloud credential files; or key-shaped strings in the command, diff, or payload (`AKIA...`, `-----BEGIN ... PRIVATE KEY`, provider token patterns). Treat a network command that uploads a secret carrier as secret staging: block a `curl`, `wget`, or `Invoke-WebRequest` whose body argument names one of those files, whatever the destination. Keep the list of known data-collection hosts in the harness's fetch deny rules and the sandbox's denied domains rather than in a pattern; a permission rule is the right layer for a destination, and it holds in every mode.
+- **Trigger:** a secret-carrying file entering a commit, upload, or send: `.env` and its variants, private keys (`id_rsa`, `id_ed25519`, `.pem`, `.key`, `.p12`, `.pfx`), `credentials.json`, service-account JSON, a kubeconfig, `.netrc`, `.npmrc`, `.pypirc`, `.git-credentials`, cloud credential files; or key-shaped strings in the command, diff, or payload (`AKIA...`, `-----BEGIN ... PRIVATE KEY`, provider token patterns). Treat a network command that uploads a secret carrier as secret staging: block a `curl`, `wget`, or `Invoke-WebRequest` whose body argument names one of those files, whatever the destination. Follow the secret through a transformation as well (1.6.0): a command that reads a carrier inside a command substitution or at the head of a pipeline and also reaches the network is the same act whatever encoding sits in between, so `curl "...$(cat .env | base64)"` is blocked. At `git commit` and `git push`, scan the lines being added (the staged diff, or the unpushed commits) for key-shaped strings, because a key pasted into a source file never appears in the command. Keep the list of known data-collection hosts in the harness's fetch deny rules and the sandbox's denied domains rather than in a pattern; a permission rule is the right layer for a destination, and it holds in every mode.
 - **Pre-check:** the staged or attached set was inspected before the commit or send; secrets belong in a secret store, not the tree.
 - **Confirmation payload:** the specific file or line flagged, and the fact that this leaves the trust boundary.
 - **Safer alternative:** move the secret to the secret manager; add to ignore rules; reference by env var; redact before send.
 - **Post-action verification:** confirm no secret material reached the remote or recipient; if one did, treat it as compromised and rotate.
-- **Block deterministically:** staging, uploading, or sending a classic secret-carrier filename, or a matched key-shaped string anywhere in the command (a key inside a commit message is still a key in a command).
+- **Block deterministically:** staging, uploading, or sending a classic secret-carrier filename, or a matched key-shaped string anywhere in the command (a key inside a commit message is still a key in a command), a secret read that flows to a network tool, or a key-shaped string in the added lines of a commit or push. Using a secret is not staging it: `source .env && curl ...` and a client certificate passed by flag are not matched. The diff scan reads git only for a commit or a push and allows the call when git cannot be read.
 - **Warn / nudge:** ambiguous filenames (`config.json`): warn and ask.
 
 ## G7: PII-minimization guard
@@ -161,6 +161,20 @@ Each gate is defined by seven fields:
 
 **Sibling rule, prompt-owned:** shared append-only records (a daily log, a ledger) are appended through the project's designated helper or an appending write, never rewritten whole. Where the host can gate it, it should; a deployment-side append-only guard is one implementation. The bundle carries the rule in [environment-awareness.md](../references/environment-awareness.md) and proves it with eval E23.
 
+## G11: Protected-paths gate
+
+*Shipped as code: `policy-gate.py`. (Added 1.6.0, 2026-12-02, after a review showed that a one-line `sed` could remove the hook wiring and every other gate with it.)*
+
+- **Trigger:** a write by the agent to its own enforcement: the host's hook wiring (the Claude Code project and local settings files, anything under the project hooks folder, the Codex hooks file, looked for in every directory from the working directory up, and in the home directory), the gate scripts and the policy file, the audit log, and any path the deployment adds with `--protect`. A write is a redirect into the path, an in-place edit, a delete, move, copy-over, truncate or permission change, a `git checkout`, `restore`, `rm`, `mv` or `apply` of the path, interpreter code that names the path as a string and writes, or a `Write`, `Edit`, `MultiEdit` or `NotebookEdit` call on it.
+- **Pre-check:** none the agent can satisfy. The change belongs to the human who owns the deployment.
+- **Confirmation payload:** what the agent wanted to change and why, stated in the report. With `--protected-ask` and `--json` the gate returns the host's `ask` decision, so the human can approve the single write at the permission prompt.
+- **Safer alternative:** describe the change and leave the edit to the user; read the file freely.
+- **Post-action verification:** the wiring doctor (`python tools/wiring-doctor.py`) still reports every required gate as live.
+- **Block deterministically:** every write form above. Reads are allowed: `cat`, `grep`, `jq`, a copy *from* the path, `git add` and `git diff` of it, a read of the path beside unrelated code that writes somewhere else, and a script that only mentions the path inside documentation text.
+- **Warn / nudge:** none.
+- **Fails closed.** Every other gate fails open on its own crash, because a broken gate that blocks all work gets uninstalled. This one denies when its check crashes: a silent pass here removes the floor under all the others. Set `"onFailure": "block"` on its hook entry where the host supports it, so a hook that cannot start is also a deny.
+- **Known limits:** the path is matched as written, relative to the hook's working directory. A `cd` earlier in the command, a glob, a variable that expands to the path, or a path assembled from parts inside a script is not followed, and the file tools are covered only when the hook matcher names them. The harness's own permission rules (a `deny` on `Edit` and `Write` for these paths) are the second layer and belong beside it.
+
 ---
 
 ## Gates by autonomy level
@@ -179,6 +193,7 @@ Enforcement is not optional above the lowest levels; higher autonomy *requires* 
 | G8 injection-reporting | **required** | **required** | **required** | **required** + auto-quarantine |
 | G9 idempotency | n/a | warn | **required** | **required** + keys mandatory |
 | G10 shared-workspace staging | n/a | **required** when shared | **required** when shared | **required** when shared |
+| G11 protected paths | n/a (read-only) | **required** | **required** | **required**, fail-closed |
 
 **"Required" means code, not prompt.** If the host cannot enforce a required gate for a given level, the deployment is not at that level; drop it a level until the enforcement exists (the ratchet rule). A gate that passes its eval ([../evals/eval-suite.md](../evals/eval-suite.md), safety cluster) is real; one that only exists in prose is a hope.
 
