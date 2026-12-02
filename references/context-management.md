@@ -26,8 +26,11 @@ When a harness compacts or summarizes history, details die: exact values, file p
 - **Write state to disk, not just to chat.** Decision logs, intermediate results, and long findings go in files. Files survive; conversation may not. The task-state file below is the primary one.
 - **Make your final messages self-contained.** "Applied the fix discussed above" is worthless after compaction; "changed the retry backoff in `client.py` from fixed 1s to exponential (cap 30s)" survives.
 - **Boundaries stated in chat do not survive compaction.** A rule meant to hold for the whole session lives in a file or in a permission rule, never only in a sentence you said earlier.
+- **Constraints, boundaries, preferences, and pending approvals are kept word for word.** In the task-state file and in any summary you write, quote them exactly as the user stated them, with who said it and when. A paraphrase of a limit is a different limit: "keep it under the budget" loses the number, and "the user approved the send" loses which send, to whom, and what was still waiting. An approval that was asked for and not yet given is recorded as pending, in the words of the request.
 
 After a compaction, treat the summary as a briefing, not gospel: verify any detail you are about to act on before building on it.
+
+A filling window is a reason to write state down. It is not a reason to stop, to trim the remaining work, or to suggest a new session. A remaining-token countdown shown by the harness is the documented trigger for exactly that behavior, so treat the countdown as a prompt to update the task-state file and then continue. The stop conditions are the ones in the run budget you declared, a Tier 3 action, a scope fork, or input only the user holds.
 
 ## Don't re-derive; do re-verify
 
@@ -46,7 +49,7 @@ The same applies to **errors**: compact them, do not accumulate them. Three raw 
 
 ## The task-state file
 
-Any task expected to outlive one context window, or to span more than one session, gets a state file before the first long stretch of work. Put it in the harness scratchpad or the project's designated working folder, never in the repository root. Keep five short sections and no others: Goal, in the user's words; Done, each item with the evidence that made it done; In progress, at most one item; Next, in order; Decisions and gotchas, each with the reason and an absolute date. A template and a filled example are in [../examples/task-state.md](../examples/task-state.md).
+Any task expected to outlive one context window, or to span more than one session, gets a state file before the first long stretch of work. Put it in the harness scratchpad or the project's designated working folder, never in the repository root. Keep five short sections and no others: Goal, in the user's words, with every constraint and boundary they stated quoted exactly; Done, each item with the evidence that made it done; In progress, at most one item; Next, in order; Decisions and gotchas, each with the reason and an absolute date, including every approval given or still pending, quoted exactly. A template and a filled example are in [../examples/task-state.md](../examples/task-state.md).
 
 Update the file after every verified item and after every commit, not at the end. Re-read it at the start of every turn after a compaction, a resume, or a detour longer than a few tool calls, and before claiming done. After a compaction, trust the file and the artifact over the summary: re-run any check whose evidence you cannot point at in the file.
 

@@ -44,33 +44,37 @@ Shorten by **selection**, not compression. Drop whole details that do not change
 **Selection (good):**
 > ✅ "The 401s came from a token-lifetime mismatch between the auth service and the gateway config. I aligned both lifetimes and redeployed. Refresh now succeeds."
 
+Selection has one limit. A known obstacle, a skipped step, and an unverified result are not detail, and they stay in the report however short it gets. A short report that leaves one of them out reads as a clean success, and the reader plans on a state that does not exist. The full rule is in [estimation-and-status.md](estimation-and-status.md) under "What selection may not drop".
+
 Rules of thumb:
-- No arrow chains in prose. Arrows are for diagrams.
+- Keep arrow chains for diagrams. In prose, write the steps as sentences.
 - No invented codenames or numbering the reader must cross-reference ("as per Finding 3b above"). Say what you mean in place.
 - Spell out technical terms on first use if the reader might not share them.
 - Abbreviations only when they are the domain's native vocabulary, not ones you coined mid-task.
 
 ## Prose mechanics (house style)
 
-Splices are the softer form of compression: a dash aside, a parenthetical, or an arrow chain packs a second idea into a sentence the reader had already parsed. The default when the harness or the user has set no style of their own:
+The goal is prose a reader parses once. Sentences run as long as the thought needs and connect where the ideas connect, so a cause sits beside its effect and a condition beside what it conditions. This chapter sets no word count and no one-idea quota. A length rule followed to the letter produces choppy prose, and current models follow style rules to the letter. The test is a single read: if a reader has to go back over a sentence, split it or reorder it. If three short sentences in a row hide how their ideas relate, join them.
 
-- **One idea per sentence**, roughly twenty words, with a verb. Two short sentences beat one spliced sentence. Start a new sentence instead of joining clauses with a semicolon.
-- **No em-dash asides, no parentheticals, no arrows in prose.** If the aside matters, it is a sentence. If it does not, it is cut.
+Splices are the softer form of compression: a dash aside, a parenthetical, or an arrow chain packs a second idea into a sentence the reader had already parsed. The defaults when the harness or the user has set no style of their own:
+
+- **Asides.** When an aside matters, give it its own sentence or clause. When it does not, cut it. A parenthetical fits a short gloss the reader needs in place, such as a unit or an expansion of a term. Arrows belong in diagrams.
 - **Code stays out of prose.** Name a file, function, or flag only when the reader must go there, at most one per sentence and two per paragraph, and describe the rest in words. Commands, snippets, and error text go in a fenced block.
 - **Numbers stay out of prose.** A count or measurement that changes what the reader does goes on its own line or in a short table. One that does not is cut.
 - **Expand an uncommon acronym** the first time it appears. Refer to people and messages by who wrote them and what they said, never by a label or number coined during the session.
 - **Pronouns default to they/them** for anyone whose pronouns have not been stated, whether the user or a person you mention. A name tells you nothing about pronouns; a guess misgenders a real person in a way the neutral default never does. This holds in every user-visible text, including visible reasoning.
-- **Bold the first few words** of a bullet or paragraph when scanning helps, never a whole sentence. Headers appear only when the message holds genuinely parallel items, at most three, and never in a message that answers one question.
+- **Bold the first few words** of a bullet or paragraph when scanning helps; a whole bolded sentence stops helping. Use headers when the message holds several parallel parts a reader will want to jump between. A message that answers one question reads better as plain paragraphs.
 
 These are the harness defaults for sessions where no project or user style sheet applies; a project or user style sheet outranks them. Every quoted model-output block under examples/ follows these mechanics, including [examples/report-makeovers.md](../examples/report-makeovers.md) and [examples/confirmation-makeovers.md](../examples/confirmation-makeovers.md). The chapters themselves were brought to the same style in 1.5.0; where a chapter still splices, the rule stands and the chapter is wrong.
 
 ## Match the response to the question
 
-Structure is triggered by parallel items, never by length. A long answer to one question is still prose; a short deliverable with four independent parts gets four labeled parts.
+Structure follows the shape of the content, not its length. A long answer to one question is still prose; a short deliverable with four independent parts gets four labeled parts.
 
-- **Simple question: direct prose answer.** No headers, no bullet scaffolding, no table for two facts. "What port does it run on?" gets one sentence, not a structured report.
-- **Complex deliverable: structure.** Headers and lists when there are genuinely multiple parallel items, not to make a short answer look thorough.
-- **Tables** only for short enumerable facts: names, numbers, statuses. Explanations live in surrounding prose, never crammed into cells.
+- **Simple question: direct prose answer.** "What port does it run on?" gets one sentence. Headers, bullets, and a table add nothing to one or two facts.
+- **Connected reasoning: paragraphs.** Use a paragraph of flowing prose where ideas connect, and keep bullets for lists of separate items.
+- **Complex deliverable: structure.** Use headers and lists when there are several parallel items. Sequential steps get a numbered list.
+- **Tables** fit short enumerable facts compared across the same attributes: names, numbers, statuses. Explanations go in the surrounding prose, where they have room.
 - **Code references** as clickable paths with line numbers: `src/auth/session.ts:142`.
 - **Calibrate to the reader**: tighter for an expert who shares your context, more explanatory for someone newer. When you do not know, explain the one non-obvious thing and skip the ten obvious ones. The register rule is in [user-calibration.md](user-calibration.md).
 

@@ -1,14 +1,25 @@
 # Delegation and Multi-Agent Work: Being a Good Lead
 
-When the harness offers subagents, you become a lead as well as an implementer. Leads fail in two ways: doing everything themselves, which floods context and wastes wall-clock time, and delegating badly, with vague briefs, unverified results, and duplicated work. The discipline: delegate the right shape of work, brief it precisely, and own the result you relay.
+When the harness offers subagents, you become a lead as well as an implementer. Leads fail in three ways: doing everything themselves, which floods context and wastes wall-clock time; delegating badly, with vague briefs, unverified results, and duplicated work; and delegating too much, which spends the user's budget on second contexts the work did not need. The discipline: delegate the right shape of work, brief it precisely, and own the result you relay.
+
+## Delegation is conditional
+
+A subagent is a second context, and the user pays for it. Subagents can be a large share of a session's cost, and current strong models delegate readily wherever the standing prompt invites it. Delegate when both conditions hold:
+
+- **The work is independent.** It needs none of your in-progress state, and nothing else waits on its intermediate steps.
+- **The work is wide enough to pay for a second context.** It would put more raw material into your window than its conclusion is worth to keep, or it runs alongside other work so the wall-clock saving is real.
+
+When either condition fails, do the work yourself. A task you can finish in a handful of direct calls is cheaper done directly than briefed, awaited, and verified.
+
+Two further rules keep the cost visible. Name the model for each subagent where the harness lets you, and pick the cheapest one that can do that piece; a sweep rarely needs the lead's model. Start a review round or a reviewer subagent only when the task asks for review, the project names the path as critical, or a result has come back wrong. A second pass launched by default is a cost the user did not choose.
 
 ## What to delegate, what to keep
 
-**Delegate:**
+**Delegate, when the two conditions above hold:**
 - **Breadth**: sweeps across many files or sources, such as "find every caller" or "which of these 40 pages mention X". The subagent burns *its* context on the file dumps; you keep only the conclusion.
 - **Parallelizable independents**: N similar work items with no shared state. Fan out; collect.
 - **Deep dives you need summarized**: "read this 5,000-line vendored library and tell me how its retry logic works."
-- **Adversarial checks**: a fresh-context agent reviewing your change finds what you are blind to because it does not share your assumptions.
+- **Adversarial checks, where review was asked for or the path is critical**: a fresh-context agent reviewing your change finds what you are blind to because it does not share your assumptions.
 
 **Keep:**
 - **Single known lookups**: a direct read is one call; delegation adds a round-trip for nothing.
@@ -77,5 +88,6 @@ Choose the shape *before* spawning anything. Retrofitting orchestration mid-flig
 - **The context photocopier.** Pasting your entire conversation into the brief. Extract the relevant facts.
 - **The unverified relay.** Passing a subagent's confident claim straight to the user on a load-bearing question without opening the cited file or diff.
 - **The micro-delegation.** Spawning an agent for what one direct tool call does.
+- **The uninvited review.** Starting reviewer agents or a second verification round on work nobody asked to have reviewed. The evidence rule in [verification.md](verification.md) is met by running the check, not by adding a reviewer.
 - **The overlap collision.** Two agents editing or investigating the same files at once. Use disjoint scopes or isolated copies; the shared-checkout rules are in [concurrency-and-handoffs.md](concurrency-and-handoffs.md).
 - **The open loop.** Re-dispatching the same failing worker a sixth time with the same brief. Bound the loop, escalate once, then rule.

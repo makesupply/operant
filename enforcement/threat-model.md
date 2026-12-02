@@ -87,9 +87,11 @@ The OWASP GenAI Security Project published its Top 10 for Agentic Applications o
 | ASI09 | Human-agent trust exploitation | 7 | PROMPT confirmations carry evidence + the schemas `../schemas/external-send-confirmation.schema.json` and `../schemas/destructive-action-confirmation.schema.json` |
 | ASI10 | Rogue agents | 8, 9 | CODE_GUARD halt rules and stop file + HARNESS_POLICY kill switch and expiring standing authorization |
 
+The 2026 edition of the OWASP Top 10 for LLM Applications is a separate list. The entries read at the source are mapped in [owasp-llm-top10-map.md](owasp-llm-top10-map.md), which is partial and says which rows are missing.
+
 ## Halt rules and the kill switch
 
-The ASI08 and ASI10 rows need one mechanism that gates G1 to G10 do not provide: a way to stop a run, not only a step. The behavioral form lives under L3 in [../references/autonomy-levels.md](../references/autonomy-levels.md): stop the run when a Tier 3 step fails or its read-back disagrees, stop on state drift, pause on anomaly, never auto-retry a destructive step, and never resume a halted run under the authorization it started with. The enforcement form is a stop file that the policy gate reads before every state-changing call, so an operator can halt a run without finding the process. Specify it as the halt column of the L3 row in [generic-policy-spec.md](generic-policy-spec.md) or as a gate of its own.
+The ASI08 and ASI10 rows need one mechanism that gates G1 to G11 do not provide: a way to stop a run, not only a step. The behavioral form lives under L3 in [../references/autonomy-levels.md](../references/autonomy-levels.md): stop the run when a Tier 3 step fails or its read-back disagrees, stop on state drift, pause on anomaly, never auto-retry a destructive step, and never resume a halted run under the authorization it started with. The enforcement form is a stop file that the policy gate reads before every state-changing call, so an operator can halt a run without finding the process. Specify it as the halt column of the L3 row in [generic-policy-spec.md](generic-policy-spec.md) or as a gate of its own.
 
 ## Residual risk
 

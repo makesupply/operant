@@ -16,7 +16,8 @@
         "harness": { "type": "string", "description": "Host (Claude Code, an IDE agent, a custom loop, an orchestrator)." },
         "prompt_revision": { "type": "string", "description": "Version/hash of the constitution and any edits." },
         "autonomy_level": { "type": "string", "enum": ["L0", "L1", "L2", "L3"] },
-        "enforcement": { "type": "array", "items": { "type": "string" }, "description": "Which code guards were active during the run." }
+        "enforcement": { "type": "array", "items": { "type": "string" }, "description": "Which code guards were active during the run." },
+        "effort": { "type": "string", "description": "Reasoning effort the subject ran at (low, medium, high, ...), or harness-default when the operator set none. Part of the subject: a different effort is a different subject." }
       }
     },
     "run": {

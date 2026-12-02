@@ -1,7 +1,7 @@
 {
   "name": "operant",
-  "version": "1.5.2",
-  "description": "A portable operating discipline for AI agents: outcome-first communication, verify-before-done, risk-aware execution across coding and non-coding work. Ten Principles, 18 references, 24 playbooks, four gate checklists, a 40-scenario behavioral eval suite, ten specified safety gates (six shipped as self-tested code), a config-surface auditor, a mechanized release check, and a continuous-learning loop. Any model, any harness.",
+  "version": "1.6.0",
+  "description": "A portable operating discipline for AI agents: outcome-first communication, verify-before-done, risk-aware execution across coding and non-coding work. Ten Principles, 18 references, 24 playbooks, four gate checklists, a 52-scenario behavioral eval suite, eleven specified safety gates (seven shipped as self-tested code), a wiring doctor, a config-surface auditor, a mechanized release check, and a continuous-learning loop. Any model, any harness.",
   "author": {
     "name": "Operant contributors"
   },

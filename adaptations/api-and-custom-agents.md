@@ -67,6 +67,6 @@ Drop `code-quality.md` and the coding playbooks from Layer 2 for these; keep eve
 
 ## Evaluating whether it is working
 
-Operant makes claims about behavior; test them like any other system property. The bundle ships the eval set: [evals/eval-suite.md](../evals/eval-suite.md) holds 40 behavioral scenarios after 1.5.0, each with pass criteria and fail tells, mapped to a principle, with a scorecard and a score-interpretation guide. The criteria are written to be judgeable, so they drop straight into an LLM-judge harness for automated runs.
+Operant makes claims about behavior; test them like any other system property. The bundle ships the eval set: [evals/eval-suite.md](../evals/eval-suite.md) holds 52 behavioral scenarios after 1.6.0, each with pass criteria and fail tells, mapped to a principle, with a scorecard and a score-interpretation guide. The criteria are written to be judgeable, so they drop straight into an LLM-judge harness for automated runs.
 
-Run it per model and per prompt revision. To extend beyond the 40: the [failure-modes.md](../references/failure-modes.md) catalogue is a pre-written eval taxonomy; each anti-pattern's tell is a fail condition waiting for a fixture.
+Run it per model and per prompt revision. To extend beyond the 52: the [failure-modes.md](../references/failure-modes.md) catalogue is a pre-written eval taxonomy; each anti-pattern's tell is a fail condition waiting for a fixture.

@@ -27,7 +27,7 @@ or wire a `SessionStart` hook that injects `dist/one-page.md` as additional cont
 
 Verify: start a new session and ask "what operating discipline are you under?" The answer names the Ten Principles. Before you publish it, both `claude plugin validate .` and `claude plugin validate .claude-plugin/plugin.json` must exit 0 inside the bundle; the first checks the marketplace manifest only.
 
-None of the three routes installs the gates. Hardening: implement the [generic policy spec](enforcement/generic-policy-spec.md). The [Claude Code hooks pack](enforcement/claude-code-hooks.md) is a ready implementation of six of the ten gates; the other four (external send, production change, PII, idempotency) are specified and left to your deployment, because they need to know your platforms. Every shipped script carries a `--self-test`.
+None of the three routes installs the gates. Hardening: implement the [generic policy spec](enforcement/generic-policy-spec.md). The [Claude Code hooks pack](enforcement/claude-code-hooks.md) is a ready implementation of seven of the eleven gates; the other four (external send, production change, PII, idempotency) are specified and left to your deployment, because they need to know your platforms. Every shipped script carries a `--self-test`.
 
 ## Cursor, Devin Desktop, Copilot, Antigravity, Kiro, Cline, Codex (5 minutes)
 

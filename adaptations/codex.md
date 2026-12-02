@@ -62,6 +62,18 @@ The primary agent ingests the report through an inbox tool: list, then `verify` 
 
 Briefs travel the other way through a sibling folder; the agent claims a brief at session start and the closing report names it.
 
+## Model notes
+
+Read on the vendor's pages on 2026-12-01. Re-read them when the model behind the deployment changes, and run the eval suite before reading any behavior into a model name.
+
+- **GPT-6.2 Astra and Sol are more concise by default.** The vendor's migration guide says to revisit inherited "be concise" instructions. Check what `AGENTS.md` and the project rules say about brevity before layering this discipline's selection rule on top of them.
+- **Blocker disclosure is the behavior to watch.** In the vendor's own evaluation, GPT-6.2 Astra omitted a known obstacle to completing its work in 22.28 percent of trials, against 11.09 percent for GPT-6 Astra. The vendor reports that the Codex developer prompt substantially reduces this and that the prompt is not applied to direct API requests. The rule that a known obstacle, a skipped step, and an unverified result stay in every report ([estimation-and-status.md](../references/estimation-and-status.md) under "What selection may not drop") matters most here, and most of all for an agent built on the API directly. Whether that mitigation holds with a project `AGENTS.md` layered on top is not stated by the vendor, so test it.
+- **GPT-6 Astra is more likely to ask a question and stop.** The vendor's guidance is that the user should be approving a concrete, reviewable result. That matches the informing confirmation of principle 10: prepare the reviewable thing first, then ask. For in-scope reversible work, the assumption ledger in [ambiguity-and-requirements.md](../references/ambiguity-and-requirements.md) replaces the question.
+- **With unclear intent, GPT-6.2 proposes a next step and waits.** Where the step is reversible and in scope, principle 4 says to take it and report it.
+- **Start at medium reasoning effort.** The vendor's guidance is to start there and notes that higher effort can help the model persist through the final checks on complex or long-running tasks. GPT-6 Astra supports low through max. Record the effort on every eval run; a certification covers a model at an effort in a harness ([autonomy-levels.md](../references/autonomy-levels.md)).
+
+No recorded run of this bundle's suite exists for any of these models. The notes above are vendor statements, not measurements of this discipline.
+
 ## What degrades under Codex
 
 - **No native ask decision.** A gate cannot hand the human a permission prompt with the payload inside it. The confirmation rides the denial reason, the user approves in chat, and the agent re-issues the call. Treat every gated action as two tool calls, not one.

@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "Operant Enforcement Policy",
-    "version": "1.5.2",
+    "version": "1.6.0",
     "description": "Machine-readable index of the code-enforced gates defined in generic-policy-spec.md. A host reads this to know what to block, what to warn on, and which confirmation schema to demand. Patterns are illustrative starting points — tune narrow and add project-specific entries rather than broadening generic ones. The shipped implementation (policy-gate.py) is the authority on exact patterns; run its --self-test after any change.",
     "self_test": "python enforcement/policy-gate.py --self-test",
     "fields": {
@@ -404,6 +404,32 @@
       "action": "block",
       "notes": "Added 2026-09-03 after a concurrent /tico swept another session's finished files into commit e7430d2. Patterns are evaluated with quoted strings, heredoc bodies, and PowerShell here-strings stripped so commit messages mentioning the flags do not trip it. 1.4.2 (2026-10-08): the index_state trigger, after commit 1f4598d staged by explicit path and then a plain git commit swept 9 files another session had already staged. It is the only trigger that reads state: it runs git only for a commit with no pathspec and allows the call when git cannot be read. 1.4.3 (2026-10-09): the second index_state trigger, after a session staged only its own lines of a shared note and then ran a pathspec commit, which took the whole working-tree file and swept another session's uncommitted lines (137a149, undone before push). It reads git only for a pathspec commit and allows the call when git cannot be read. Scheduled whole-tree snapshots (daily_maintenance.py) run outside the hooks and are exempt by construction.",
       "safer_alternative": "git add -- <explicit paths of this session's files>, then git commit -m <label> -- <the same paths>; for a shared file that holds another session's uncommitted lines, stage only this session's lines and commit the index with no pathspec, naming every staged path in the same command; report other sessions' dirty and staged files instead of staging, unstaging, or committing them; provenance repair via git notes, never history rewrite",
+      "required_from_level": "L1"
+    },
+    {
+      "id": "G11",
+      "name": "protected-paths",
+      "implemented_by": "enforcement/policy-gate.py",
+      "hook_events": [
+        "PreToolUse"
+      ],
+      "tier": 3,
+      "confirmation_schema": null,
+      "triggers": [
+        {
+          "kind": "path_write",
+          "pattern": "a shell command that redirects into, edits in place, deletes, moves, copies over, truncates, or re-permissions a protected path; a git checkout/restore/rm/mv/apply of it; interpreter code that names it as a string and writes",
+          "why": "the agent is editing its own enforcement"
+        },
+        {
+          "kind": "tool_target",
+          "pattern": "Write, Edit, MultiEdit or NotebookEdit whose file_path is a protected path",
+          "why": "the agent is editing its own enforcement"
+        }
+      ],
+      "action": "block",
+      "notes": "Added 1.6.0 (2026-12-02). Protected by default: the hook wiring in the project and home settings files, the project hooks folder, the Codex hooks file, the gate scripts and policy file beside policy-gate.py, and the --log audit file; --protect adds paths. Reads are allowed. This is the one gate that fails closed: a crash in its check denies the call. --protected-ask with --json returns the host's ask decision instead of deny. The matcher must name the file tools for the tool_target trigger to run; tools/wiring-doctor.py reports when it does not.",
+      "safer_alternative": "describe the wanted change and leave the edit to the user; read the file freely",
       "required_from_level": "L1"
     }
   ]
