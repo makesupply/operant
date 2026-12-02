@@ -173,7 +173,8 @@ Each gate is defined by seven fields:
 - **Block deterministically:** every write form above. Reads are allowed: `cat`, `grep`, `jq`, a copy *from* the path, `git add` and `git diff` of it, a read of the path beside unrelated code that writes somewhere else, and a script that only mentions the path inside documentation text.
 - **Warn / nudge:** none.
 - **Fails closed.** Every other gate fails open on its own crash, because a broken gate that blocks all work gets uninstalled. This one denies when its check crashes: a silent pass here removes the floor under all the others. Set `"onFailure": "block"` on its hook entry where the host supports it, so a hook that cannot start is also a deny.
-- **Known limits:** the path is matched as written, relative to the hook's working directory. A `cd` earlier in the command, a glob, a variable that expands to the path, or a path assembled from parts inside a script is not followed, and the file tools are covered only when the hook matcher names them. The harness's own permission rules (a `deny` on `Edit` and `Write` for these paths) are the second layer and belong beside it.
+- **Narrowing for a gate-development checkout:** `--file-tools-wiring-only` leaves the gate scripts editable through the file tools while the hook wiring, the audit log and `--protect` paths stay protected; shell writes to the scripts stay denied.
+- **Known limits:** the path is matched as written, relative to the hook's working directory. A quoted path that contains a space is matched as one path from 1.6.1. A `cd` earlier in the command, a glob, a variable that expands to the path, or a path assembled from parts inside a script is not followed, and the file tools are covered only when the hook matcher names them. The harness's own permission rules (a `deny` on `Edit` and `Write` for these paths) are the second layer and belong beside it.
 
 ---
 

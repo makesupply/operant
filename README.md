@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/makesupply/operant/actions/workflows/checks.yml"><img src="https://github.com/makesupply/operant/actions/workflows/checks.yml/badge.svg" alt="checks"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.6.0-0b6e69" alt="version 1.6.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.6.1-0b6e69" alt="version 1.6.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT--0-0b6e69" alt="license MIT-0"></a>
   <a href="QUICKSTART.md"><img src="https://img.shields.io/badge/install-5%20minutes-0b6e69" alt="install in five minutes"></a>
 </p>

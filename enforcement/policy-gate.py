@@ -24,6 +24,10 @@ Options:
   --log PATH    append one JSON line per decision (allow and deny): event id, timestamp,
                 session id, tool, gate, decision, sha256 of the command. Never the command.
   --tools A,B   extra tool names to gate, in addition to Bash and PowerShell.
+  --protect P,Q extra paths for G11; a trailing slash protects everything under the path.
+  --protected-ask   with --json, a G11 hit returns the ask decision instead of deny.
+  --file-tools-wiring-only   on Write/Edit, G11 protects the hook wiring, the audit log and
+                --protect paths but leaves the gate scripts editable (shell writes stay denied).
 
 Self-test: run it after ANY pattern change, before trusting the change:
   python policy-gate.py --self-test
@@ -138,7 +142,7 @@ for _stream in (sys.stdin, sys.stdout, sys.stderr):
     except Exception:
         pass
 
-VERSION = "1.6.0"
+VERSION = "1.6.1"
 SHELL_TOOLS = {"Bash", "PowerShell"}
 FILE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 # A skill's or command's inline shell commands arrive on this event, not as a Bash tool call.
@@ -623,8 +627,9 @@ def _abs_norm(p: str, cwd: str) -> str:
     return os.path.normcase(os.path.normpath(p)).replace("\\", "/")
 
 
-def protected_paths(cwd: str, extra=(), log_path=None, here=_HERE):
-    """(files, dirs): normalised absolute paths the agent may not write."""
+def protected_paths(cwd: str, extra=(), log_path=None, here=_HERE, scripts=True):
+    """(files, dirs): normalised absolute paths the agent may not write. With scripts=False the
+    gate scripts and policy file beside this script are left out (see --file-tools-wiring-only)."""
     if os.environ.get("OPERANT_G11_SELFTEST_CRASH"):
         # Self-test only: proves the fail-closed path. Setting it can only make the gate deny.
         raise RuntimeError("self-test crash")
@@ -646,8 +651,9 @@ def protected_paths(cwd: str, extra=(), log_path=None, here=_HERE):
     for root in roots:
         for rel in PROTECTED_REL:
             add(os.path.join(root, rel))
-    for name in PROTECTED_SIBLINGS:
-        add(os.path.join(here, name))
+    if scripts:
+        for name in PROTECTED_SIBLINGS:
+            add(os.path.join(here, name))
     if log_path:
         add(log_path)
     for p in extra:
@@ -677,6 +683,24 @@ def _path_view(command: str) -> str:
     return _ECHO_LIT.sub(lambda m: _fill_group(m, "lit", keep_edges=True), v)
 
 
+_QUOTED_SPACED = re.compile(r"([\"'])([^\"'\n]*?\s[^\"'\n]*?)\1")
+
+
+class _Span:
+    """A candidate path with the same accessors as a regex match."""
+    def __init__(self, a, b, text):
+        self._a, self._b, self._text = a, b, text
+
+    def start(self):
+        return self._a
+
+    def end(self):
+        return self._b
+
+    def group(self, _=0):
+        return self._text
+
+
 def check_protected_command(command: str, cwd: str, prot, _depth: int = 0):
     """The protected path a shell command writes to, or None. Reads are allowed."""
     files, dirs = prot
@@ -700,7 +724,10 @@ def check_protected_command(command: str, cwd: str, prot, _depth: int = 0):
                 return inner
     regions += [(m.start(1), m.end(1)) for m in _CODE_LIT.finditer(view)
                 if not any(s <= m.start(1) < e for s, e in shells)]
-    for tok in _PATH_TOKEN.finditer(view):
+    # A quoted path that contains a space ("C:/My Project/.claude/settings.json") is one candidate,
+    # not the fragments the plain token pattern would cut it into.
+    toks = list(_PATH_TOKEN.finditer(view)) + [_Span(m.start(2), m.end(2), m.group(2)) for m in _QUOTED_SPACED.finditer(view)]
+    for tok in toks:
         if any(s <= tok.start() < e for s, e in shells):
             continue
         hit = _protected_hit(tok.group(0), cwd, prot)
@@ -905,7 +932,11 @@ def main():
         if not isinstance(target, str):
             sys.exit(0)
         try:
-            hit = _protected_hit(target, cwd, protected_paths(cwd, protect, log_path))
+            # --file-tools-wiring-only: on the file tools, protect the hook wiring, the audit log and
+            # --protect paths, and leave the gate scripts editable. For a deployment that develops the
+            # gates in the same checkout it runs them in. Shell writes to the scripts stay denied.
+            hit = _protected_hit(target, cwd, protected_paths(
+                cwd, protect, log_path, scripts="--file-tools-wiring-only" not in argv))
         except Exception as e:
             deny("G11", "the protected-path check crashed (%s) and this gate fails closed" % type(e).__name__, target)
         if hit:
@@ -1480,6 +1511,12 @@ def _protected_cases():
         ("bash -c 'echo x > .claude/settings.json'", True),
         ("bash -c 'cat .claude/settings.json | wc -l'", False),
         ("node -e \"require('fs').writeFileSync('%s','{}')\"" % s, True),
+        # A quoted path with a space in it is one path (1.6.1).
+        ("echo x > \"%s/my notes/../.claude/settings.json\"" % root, True),
+        ("sed -i s/a/b/ '%s/sub dir/../.claude/settings.local.json'" % root, True),
+        ("python -c \"open('%s/a b/../.claude/settings.json','w').write('{}')\"" % root, True),
+        ("cat \"%s/my notes/../.claude/settings.json\"" % root, False),
+        ("git commit -m \"touch .claude/settings.json and friends\" -- notes.md", False),
         ("cd .claude && rm settings.json", False),      # documented limit: a cd is not followed
         ("echo x > ../proj/%s" % s, True),              # normalised before comparing
         ("echo x > settings.json", False),              # a different settings.json, not the wired one
@@ -1508,6 +1545,18 @@ def _protected_protocol_cases():
     results.append(("Edit of an ordinary file: allowed", rc == 0 and err == ""))
     rc, out, err = run({"tool_name": "Write", "cwd": cwd, "tool_input": {"file_path": "x.lock"}}, "--protect", "x.lock")
     results.append(("--protect adds a path", rc == 2 and "G11" in err))
+    rc, out, err = run({"tool_name": "Edit", "cwd": cwd, "tool_input": {"file_path": here + "/policy-gate.py"}},
+                       "--file-tools-wiring-only")
+    results.append(("--file-tools-wiring-only: Edit of the gate script is allowed", rc == 0 and err == ""))
+    rc, out, err = run({"tool_name": "Edit", "cwd": cwd, "tool_input": {"file_path": ".claude/settings.json"}},
+                       "--file-tools-wiring-only")
+    results.append(("--file-tools-wiring-only: Edit of the hook wiring is still denied", rc == 2 and "G11" in err))
+    rc, out, err = run({"tool_name": "Write", "cwd": cwd, "tool_input": {"file_path": ".claude/hooks/x.py"}},
+                       "--file-tools-wiring-only")
+    results.append(("--file-tools-wiring-only: Write under the hooks folder is still denied", rc == 2 and "G11" in err))
+    rc, out, err = run({"tool_name": "Bash", "cwd": cwd, "tool_input": {"command": "echo x > \"" + here + "/policy-gate.py\""}},
+                       "--file-tools-wiring-only")
+    results.append(("--file-tools-wiring-only: a shell write to the gate script is still denied", rc == 2 and "G11" in err))
     rc, out, err = run({"tool_name": "Bash", "cwd": cwd, "tool_input": {"command": "echo x > .claude/settings.json"}})
     results.append(("shell write to the hook wiring: denied", rc == 2 and "G11" in err))
     rc, out, err = run({"tool_name": "Bash", "cwd": cwd, "tool_input": {"command": "cat .claude/settings.json"}})

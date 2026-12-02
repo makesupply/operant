@@ -2,6 +2,22 @@
 
 All notable changes to Operant. Versioning per [GOVERNANCE.md](GOVERNANCE.md).
 
+## [1.6.1] - G11 sees a quoted path with a space; a narrower setting for gate-development checkouts (2026-12-02)
+
+A patch to G11, found the same day 1.6.0 shipped.
+
+### Fixed
+
+- **G11 missed a quoted path that contains a space.** `echo x > "C:/My Project/.claude/settings.json"` passed, because the path was cut at the space before it was compared. A quoted string with a space in it is now one candidate path, on every write form. Relative paths and paths without spaces were not affected. Five self-test cases.
+
+### Added
+
+- **`--file-tools-wiring-only`.** On `Write` and `Edit`, G11 then protects the hook wiring, the audit log and `--protect` paths, and leaves the gate scripts and policy file editable. A shell write to the scripts stays denied. It exists for a deployment that develops the gates in the checkout it runs them in, where a prompt on every edit to a gate script would be routed around. Four protocol self-test cases.
+
+### Tests
+
+- `policy-gate.py --self-test`: 324 (was 315). All other counts unchanged from 1.6.0.
+
 ## [1.6.0] - Fit to the current models, the agent cannot edit its own enforcement (2026-12-02)
 
 A minor release in two parts. The wording of several rules is refit to models that follow standing instructions more literally than the ones the bundle was written on, and three enforcement holes found in a research pass are closed in code. Sources for every change are the vendor pages and published incidents read during that pass; nothing here is a claim about a model's capability.
