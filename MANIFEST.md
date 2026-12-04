@@ -136,11 +136,11 @@ Each: a `Read when` line, Phase 0 orientation, verified increments, adversarial 
 | `release-check.py` | Release lint: version agreement across eight fields plus the two dist stamps, CODE_GUARD requires a shipped script, gate to spec and registry, registry to scenario file (prefix equals id), scenario to fixture, reference and schema paths exist, principle agreement, certification freshness warnings, changelog coverage, optional sandbox-vector coverage, and bundle-to-mirror parity; `--self-test` (14 cases) |
 | `wiring-doctor.py` | Reads the Claude Code settings files and the gate index and prints, per gate, whether it is live, on which tools, and what is unmatched; exits non-zero when a shipped gate required at the declared level is not live; `--self-test` (12 cases) |
 
-## assets/ (README diagrams, 10)
+## assets/ (README diagrams, 18)
 
 | File | What it is |
 |---|---|
-| `*-light.svg`, `*-dark.svg` | Five diagrams for the repository page, each in a light and a dark version: hero, before and after, the three layers, what a gate does, and the eleven gates. Plain SVG with no scripts or external references |
+| `*-light.svg`, `*-dark.svg` | Nine diagrams for the repository page, each in a light and a dark version: hero, an animated terminal, before and after, the three layers, what a gate does, the eleven gates, the four checkpoints, the autonomy levels, and the eval grid. Plain SVG with no scripts or external references; the motion is SMIL and CSS inside the file and stops under the reduced-motion preference |
 
 ## Reading order for humans
 

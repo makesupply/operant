@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 398" width="880" height="398" role="img" aria-labelledby="t d">
 <title id="t">The eleven gates: seven ship as code, four are specified for your deployment</title>
 <desc id="d">Shipped as code: G1 destructive commands, G2 history rewrites, G3 bulk mutations, G6 secret staging, G8 injection reporting, G10 shared-tree staging, G11 protected paths. Specified for the deployment: G4 external sends, G5 production changes, G7 personal data, G9 retry after a side effect.</desc>
-<defs></defs>
+<style>@media (prefers-reduced-motion: reduce){.mv{display:none}.an{animation:none!important;opacity:1!important}}</style><defs></defs>
 <rect width="880" height="398" fill="#ffffff"/>
 <rect x="0.5" y="0.5" width="879" height="397" rx="14" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
 <text x="32" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start">Eleven gates</text>

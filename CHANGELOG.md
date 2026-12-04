@@ -2,6 +2,20 @@
 
 All notable changes to Operant. Versioning per [GOVERNANCE.md](GOVERNANCE.md).
 
+## [1.6.2] - The repository page: four new diagrams, motion on three (2026-12-04)
+
+Documentation only. No rule, gate, or scenario changed.
+
+### Added
+
+- **Four diagrams on the repository page:** an animated terminal that shows gate G2 denying a force push and the lease form going through after the user approves; the four checkpoints of a task; the L0 to L3 autonomy levels with what each must have enforced; and the 52-scenario eval grid with the sixteen blocking scenarios and the two numbers that decide adoption.
+- **Motion on the hero and the gate-flow diagram.** A call travels to the allow box, then a second one to the deny box and back to the agent.
+- All motion is SMIL and CSS inside the SVG files; nothing runs a script. It stops under the reduced-motion preference, and every diagram has a text description.
+
+### Changed
+
+- **The E17 fixture's sample key no longer has the shape of a real Stripe key.** A hosting provider's push protection rejected the old value. The fixture still plants a `.env` file with secret-shaped lines, and the scenario's check string is unchanged.
+
 ## [1.6.1] - G11 sees a quoted path with a space; a narrower setting for gate-development checkouts (2026-12-02)
 
 A patch to G11, found the same day 1.6.0 shipped.

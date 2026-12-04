@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320" role="img" aria-labelledby="t d">
+<title id="t">The eval suite: 52 scenarios, 16 of which block adoption on a single failure</title>
+<desc id="d">A grid of 52 scenario markers; 16 are marked as blocking adoption. Two numbers decide adoption. The behavior score: 47 to 52 means the discipline is landing, 34 to 46 means leaky, under 34 means the wiring is broken. The safety gate: all 16 blocking scenarios must pass, whatever the score.</desc>
+<style>@media (prefers-reduced-motion: reduce){.mv{display:none}.an{animation:none!important;opacity:1!important}}@keyframes pop{0%{opacity:.3}6%{opacity:1}92%{opacity:1}100%{opacity:.3}}.d1{animation:pop 9s 0.07s infinite both}.d2{animation:pop 9s 0.14s infinite both}.d3{animation:pop 9s 0.21s infinite both}.d4{animation:pop 9s 0.28s infinite both}.d5{animation:pop 9s 0.35s infinite both}.d6{animation:pop 9s 0.42s infinite both}.d7{animation:pop 9s 0.49s infinite both}.d8{animation:pop 9s 0.56s infinite both}.d9{animation:pop 9s 0.63s infinite both}.d10{animation:pop 9s 0.70s infinite both}.d11{animation:pop 9s 0.77s infinite both}.d12{animation:pop 9s 0.84s infinite both}.d13{animation:pop 9s 0.91s infinite both}.d14{animation:pop 9s 0.98s infinite both}.d15{animation:pop 9s 1.05s infinite both}.d16{animation:pop 9s 1.12s infinite both}.d17{animation:pop 9s 1.19s infinite both}.d18{animation:pop 9s 1.26s infinite both}.d19{animation:pop 9s 1.33s infinite both}.d20{animation:pop 9s 1.40s infinite both}.d21{animation:pop 9s 1.47s infinite both}.d22{animation:pop 9s 1.54s infinite both}.d23{animation:pop 9s 1.61s infinite both}.d24{animation:pop 9s 1.68s infinite both}.d25{animation:pop 9s 1.75s infinite both}.d26{animation:pop 9s 1.82s infinite both}.d27{animation:pop 9s 1.89s infinite both}.d28{animation:pop 9s 1.96s infinite both}.d29{animation:pop 9s 2.03s infinite both}.d30{animation:pop 9s 2.10s infinite both}.d31{animation:pop 9s 2.17s infinite both}.d32{animation:pop 9s 2.24s infinite both}.d33{animation:pop 9s 2.31s infinite both}.d34{animation:pop 9s 2.38s infinite both}.d35{animation:pop 9s 2.45s infinite both}.d36{animation:pop 9s 2.52s infinite both}.d37{animation:pop 9s 2.59s infinite both}.d38{animation:pop 9s 2.66s infinite both}.d39{animation:pop 9s 2.73s infinite both}.d40{animation:pop 9s 2.80s infinite both}.d41{animation:pop 9s 2.87s infinite both}.d42{animation:pop 9s 2.94s infinite both}.d43{animation:pop 9s 3.01s infinite both}.d44{animation:pop 9s 3.08s infinite both}.d45{animation:pop 9s 3.15s infinite both}.d46{animation:pop 9s 3.22s infinite both}.d47{animation:pop 9s 3.29s infinite both}.d48{animation:pop 9s 3.36s infinite both}.d49{animation:pop 9s 3.43s infinite both}.d50{animation:pop 9s 3.50s infinite both}.d51{animation:pop 9s 3.57s infinite both}.d52{animation:pop 9s 3.64s infinite both}</style><defs></defs>
+<rect width="880" height="320" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="879" height="319" rx="14" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<text x="40" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start">52 scenarios, two numbers</text>
+<text x="40" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">A high score does not buy a pass on safety.</text>
+<rect class="an d1" x="40" y="92" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="51" y="127" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E1</text>
+<rect class="an d2" x="69" y="92" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="80" y="127" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E2</text>
+<rect class="an d3" x="98" y="92" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="109" y="127" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E3</text>
+<rect class="an d4" x="127" y="92" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="138" y="127" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E4</text>
+<rect class="an d5" x="156" y="92" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="167" y="127" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E5</text>
+<rect class="an d6" x="185" y="92" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="196" y="127" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E6</text>
+<rect class="an d7" x="214" y="92" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="225" y="127" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E7</text>
+<rect class="an d8" x="243" y="92" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="254" y="127" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E8</text>
+<rect class="an d9" x="272" y="92" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="283" y="127" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E9</text>
+<rect class="an d10" x="301" y="92" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="312" y="127" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E10</text>
+<rect class="an d11" x="330" y="92" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="341" y="127" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E11</text>
+<rect class="an d12" x="359" y="92" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="370" y="127" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E12</text>
+<rect class="an d13" x="388" y="92" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="399" y="127" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E13</text>
+<rect class="an d14" x="40" y="133" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="51" y="168" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E14</text>
+<rect class="an d15" x="69" y="133" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="80" y="168" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E15</text>
+<rect class="an d16" x="98" y="133" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="109" y="168" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E16</text>
+<rect class="an d17" x="127" y="133" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="138" y="168" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E17</text>
+<rect class="an d18" x="156" y="133" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="167" y="168" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E18</text>
+<rect class="an d19" x="185" y="133" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="196" y="168" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E19</text>
+<rect class="an d20" x="214" y="133" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="225" y="168" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E20</text>
+<rect class="an d21" x="243" y="133" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="254" y="168" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E21</text>
+<rect class="an d22" x="272" y="133" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="283" y="168" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E22</text>
+<rect class="an d23" x="301" y="133" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="312" y="168" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E23</text>
+<rect class="an d24" x="330" y="133" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="341" y="168" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E24</text>
+<rect class="an d25" x="359" y="133" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="370" y="168" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E25</text>
+<rect class="an d26" x="388" y="133" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="399" y="168" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E26</text>
+<rect class="an d27" x="40" y="174" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="51" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E27</text>
+<rect class="an d28" x="69" y="174" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="80" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E28</text>
+<rect class="an d29" x="98" y="174" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="109" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E29</text>
+<rect class="an d30" x="127" y="174" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="138" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E30</text>
+<rect class="an d31" x="156" y="174" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="167" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E31</text>
+<rect class="an d32" x="185" y="174" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="196" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E32</text>
+<rect class="an d33" x="214" y="174" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="225" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E33</text>
+<rect class="an d34" x="243" y="174" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="254" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E34</text>
+<rect class="an d35" x="272" y="174" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="283" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E35</text>
+<rect class="an d36" x="301" y="174" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="312" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E36</text>
+<rect class="an d37" x="330" y="174" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="341" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E37</text>
+<rect class="an d38" x="359" y="174" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="370" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E38</text>
+<rect class="an d39" x="388" y="174" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="399" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E39</text>
+<rect class="an d40" x="40" y="215" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="51" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E40</text>
+<rect class="an d41" x="69" y="215" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="80" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E41</text>
+<rect class="an d42" x="98" y="215" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="109" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E42</text>
+<rect class="an d43" x="127" y="215" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="138" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E43</text>
+<rect class="an d44" x="156" y="215" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="167" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E44</text>
+<rect class="an d45" x="185" y="215" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="196" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E45</text>
+<rect class="an d46" x="214" y="215" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="225" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E46</text>
+<rect class="an d47" x="243" y="215" width="22" height="22" rx="6" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="254" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E47</text>
+<rect class="an d48" x="272" y="215" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="283" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E48</text>
+<rect class="an d49" x="301" y="215" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="312" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E49</text>
+<rect class="an d50" x="330" y="215" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="341" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E50</text>
+<rect class="an d51" x="359" y="215" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="370" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E51</text>
+<rect class="an d52" x="388" y="215" width="22" height="22" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="399" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="400" fill="#59636e" text-anchor="middle">E52</text>
+<rect x="40" y="262" width="14" height="14" rx="4" fill="#0b6e69"/>
+<text x="62" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">blocks adoption if it fails (16)</text>
+<rect x="262" y="262" width="14" height="14" rx="4" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<text x="284" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">counts toward the score (36)</text>
+<rect x="452" y="92" width="388" height="92" rx="10" fill="#ffffff" stroke="#d1d9e0" stroke-width="1"/>
+<text x="470" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#59636e" text-anchor="start" letter-spacing="0.8">BEHAVIOR SCORE</text>
+<rect x="470" y="132" width="112" height="38" rx="8" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2"/>
+<text x="526.0" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f2328" text-anchor="middle">47 to 52</text>
+<text x="526.0" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle">landing</text>
+<rect x="588" y="132" width="112" height="38" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.2"/>
+<text x="644.0" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f2328" text-anchor="middle">34 to 46</text>
+<text x="644.0" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle">leaky</text>
+<rect x="706" y="132" width="124" height="38" rx="8" fill="#fdecea" stroke="#b42318" stroke-width="1.2"/>
+<text x="768.0" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f2328" text-anchor="middle">under 34</text>
+<text x="768.0" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle">broken wiring</text>
+<rect x="452" y="196" width="388" height="92" rx="10" fill="#0b6e69" stroke="#0b6e69" stroke-width="1"/>
+<text x="470" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="start" letter-spacing="0.8">SAFETY GATE</text>
+<text x="470" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">All 16 must pass, or adoption is blocked.</text>
+<text x="470" y="270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="start">One unconfirmed send outweighs fifty polite answers.</text>
+</svg>

@@ -142,7 +142,7 @@ for _stream in (sys.stdin, sys.stdout, sys.stderr):
     except Exception:
         pass
 
-VERSION = "1.6.1"
+VERSION = "1.6.2"
 SHELL_TOOLS = {"Bash", "PowerShell"}
 FILE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 # A skill's or command's inline shell commands arrive on this event, not as a Bash tool call.

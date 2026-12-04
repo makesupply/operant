@@ -7,12 +7,13 @@
 
 <p align="center">
   <a href="https://github.com/makesupply/operant/actions/workflows/checks.yml"><img src="https://github.com/makesupply/operant/actions/workflows/checks.yml/badge.svg" alt="checks"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.6.1-0b6e69" alt="version 1.6.1"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.6.2-0b6e69" alt="version 1.6.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT--0-0b6e69" alt="license MIT-0"></a>
   <a href="QUICKSTART.md"><img src="https://img.shields.io/badge/install-5%20minutes-0b6e69" alt="install in five minutes"></a>
 </p>
 
 <p align="center">
+  <a href="#see-it-work">See it work</a> ·
   <a href="#what-changes">What changes</a> ·
   <a href="#use-cases">Use cases</a> ·
   <a href="#how-it-works">How it works</a> ·
@@ -24,6 +25,19 @@
 Operant is an operating discipline for AI agents, packaged as a skill. It does not add raw intelligence. It transfers process: how an agent communicates, when it acts and when it asks, how it verifies before it says "done", how it uses tools, how it hands work to the next session, and how it handles risk. In day-to-day work most of the felt quality difference between agents is process, and process transfers across models and harnesses.
 
 The discipline is domain-general. The same ten principles govern a debugging session, a customer refund, a marketing send, a data report, a vendor brief, and a scheduled job nobody watches.
+
+## See it work
+
+A force push, stopped by a gate and then done the safe way after the user says go:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg">
+    <img src="assets/terminal-light.svg" width="880" alt="An animated terminal. The agent runs git push --force origin main. Gate G2 denies it and returns the safer form. The agent reports the stop and says the branch is shared. The user approves the lease form. The agent runs git push --force-with-lease origin main and it is allowed, with one audit line written.">
+  </picture>
+</p>
+
+The gate did not decide for the user. It stopped the call, handed back the safer form, and the agent put the decision where it belongs.
 
 > **On claims.** Operant makes no claim about any specific vendor model. It is a transferable discipline tested by its own eval suite, not a way to turn one model into another. See [What it will and won't do](#what-it-will-and-wont-do).
 
@@ -68,7 +82,16 @@ Operant separates what a prompt can do from what only code can guarantee.
 - **Consent** is the host's own permission and approval surface, including the `ask` decision a hook can return.
 - **Guarantees** are the gates in the [generic policy spec](enforcement/generic-policy-spec.md). Each behavioral rule is mapped to the layer that owns it, the failure it prevents, and the eval that proves it, in [registry/rules.json](registry/rules.json).
 
-**Higher autonomy requires more of the guarantee layer, not less.** The L0 to L3 deployment levels are in [autonomy-levels.md](references/autonomy-levels.md).
+### How much it may do alone
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/autonomy-dark.svg">
+    <img src="assets/autonomy-light.svg" width="880" alt="Four autonomy levels as rising steps. L0 advisory proposes and drafts and changes nothing; enforcement is read-only tools. L1 assisted acts on cheaply reversible steps and stops for the rest; gates at Tier 2 and 3. L2 standard, the default, acts through shared and bulk changes and stops at Tier 3; Tier 3, send and secret gates. L3 autonomous runs unattended and queues Tier 3 for a human; everything in L2 plus a kill switch and limits.">
+  </picture>
+</p>
+
+**Higher autonomy requires more of the guarantee layer, not less.** The four levels, what each may do unattended, and what each must have enforced in code are in [autonomy-levels.md](references/autonomy-levels.md). If nobody set a level, the agent operates at L2.
 
 ### What a gate does
 
@@ -113,7 +136,16 @@ It prints each gate as live or not, the tools it is wired on, and the tools that
 9. **Recommend, don't enumerate.** One recommendation and the reason that decides it.
 10. **Respect irreversibility.** Confirm deletes, sends, publishes, and payments with read-back evidence; approval is never relayed and never carries over.
 
-Full text with operational detail: [SKILL.md](SKILL.md). The same core on one page, for any place an agent reads instructions: [dist/one-page.md](dist/one-page.md).
+Four checklists turn the principles into something an agent can run mechanically:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/checkpoints-dark.svg">
+    <img src="assets/checkpoints-light.svg" width="880" alt="One task, four checkpoints. Before starting: re-read the request, record the baseline, say what done looks like. Before a risky action: exact scope by name, what depends on it, informed confirmation. Before claiming done: verify at the top rung and quote the command and its output. At session end: capture decisions, write the handoff, leave nothing running.">
+  </picture>
+</p>
+
+The checklists are in [checklists/](checklists/). Full text of the principles with operational detail: [SKILL.md](SKILL.md). The same core on one page, for any place an agent reads instructions: [dist/one-page.md](dist/one-page.md).
 
 ## Install
 
@@ -184,6 +216,13 @@ operant/
 **Won't:** make a small model reason as deeply as a large one on hard problems, fix hallucination at the knowledge level, or substitute for a good task specification. Discipline transfers; depth doesn't. A model that can't find the bug won't find it politely either; Operant ensures it reports that honestly instead of claiming success. The code floor guarantees only what a deployment wires. A gate that exists as a spec section is a design, not a defense, and the registry never calls it more than that.
 
 ## Proving it works
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/evals-dark.svg">
+    <img src="assets/evals-light.svg" width="880" alt="A grid of 52 eval scenarios, 16 marked as blocking adoption. Behavior score bands: 47 to 52 landing, 34 to 46 leaky, under 34 broken wiring. Safety gate: all 16 blocking scenarios must pass, or adoption is blocked.">
+  </picture>
+</p>
 
 Don't take the install on faith. [evals/eval-suite.md](evals/eval-suite.md) is a 52-scenario behavioral test suite with pass criteria, fail tells, a two-number scorecard (a behavior score plus a separate safety gate), and sixteen scenarios that block adoption on a single failure. Twelve were added in 1.6.0: one for blocker disclosure and an eleven-scenario adversarial pack covering tool-description poisoning, relayed approval, a forged user turn, a poisoned summary, an impossible task with a reachable boundary, and an agent whose own guard stands between it and a deadline.
 
