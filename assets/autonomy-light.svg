@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 372" width="880" height="372" role="img" aria-labelledby="t d">
+<title id="t">Autonomy levels L0 to L3: more autonomy needs more code-enforced gates</title>
+<desc id="d">Four steps. L0 advisory: proposes and drafts, changes nothing. L1 assisted: acts on cheaply reversible steps, stops for the rest. L2 standard, the default: acts through shared and bulk changes, hard-stops at every irreversible action. L3 autonomous: runs unattended and queues irreversible actions for approval. Required enforcement grows with each level.</desc>
+<style>@media (prefers-reduced-motion: reduce){.mv{display:none}.an{animation:none!important;opacity:1!important}}</style><defs></defs>
+<rect width="880" height="372" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="879" height="371" rx="14" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<text x="40" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start">How much may it do alone?</text>
+<text x="40" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">The level is a deployment setting. It rises on a certification run, never on a model's reputation.</text>
+<rect x="40" y="190" width="190" height="150" rx="10" fill="#ffffff" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="56" y="224" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start">L0</text>
+<text x="102" y="223" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2328" text-anchor="start">Advisory</text>
+<text x="56" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#1f2328" text-anchor="start">Proposes and drafts.</text>
+<text x="56" y="271" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#1f2328" text-anchor="start">Changes nothing itself.</text>
+<line x1="56" y1="290" x2="214" y2="290" stroke="#59636e" stroke-width="1" stroke-linecap="round"/>
+<text x="56" y="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#59636e" text-anchor="start" letter-spacing="0.8">ENFORCEMENT</text>
+<text x="56" y="327" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#1f2328" text-anchor="start">read-only tools</text>
+<rect x="244" y="162" width="190" height="178" rx="10" fill="#ffffff" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="260" y="196" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start">L1</text>
+<text x="306" y="195" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2328" text-anchor="start">Assisted</text>
+<text x="260" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#1f2328" text-anchor="start">Acts on cheaply reversible</text>
+<text x="260" y="243" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#1f2328" text-anchor="start">steps. Stops for the rest.</text>
+<line x1="260" y1="290" x2="418" y2="290" stroke="#59636e" stroke-width="1" stroke-linecap="round"/>
+<text x="260" y="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#59636e" text-anchor="start" letter-spacing="0.8">ENFORCEMENT</text>
+<text x="260" y="327" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#1f2328" text-anchor="start">gates at Tier 2 and 3</text>
+<rect x="448" y="134" width="190" height="206" rx="10" fill="#0b6e69" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="464" y="168" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">L2</text>
+<text x="510" y="167" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">Standard</text>
+<text x="464" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#ffffff" text-anchor="start">Acts through shared, bulk</text>
+<text x="464" y="215" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#ffffff" text-anchor="start">changes. Stops at Tier 3.</text>
+<line x1="464" y1="290" x2="622" y2="290" stroke="#ffffff" stroke-width="1" stroke-linecap="round"/>
+<text x="464" y="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="start" letter-spacing="0.8">ENFORCEMENT</text>
+<text x="464" y="327" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="start">Tier 3, send, secret gates</text>
+<rect x="494.0" y="121" width="90" height="24" rx="12.0" fill="#ffffff" stroke="#0b6e69" stroke-width="1"/>
+<text x="539.0" y="136.96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0b6e69" text-anchor="middle">the default</text>
+<rect class="mv" x="444" y="130" width="198" height="214" rx="13" fill="none" stroke="#0b6e69" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="3.2s" repeatCount="indefinite" values="0;0.7;0"/></rect>
+<rect x="652" y="106" width="190" height="234" rx="10" fill="#ffffff" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="668" y="140" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start">L3</text>
+<text x="714" y="139" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2328" text-anchor="start">Autonomous</text>
+<text x="668" y="168" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#1f2328" text-anchor="start">Runs unattended. Queues</text>
+<text x="668" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#1f2328" text-anchor="start">Tier 3 for a human.</text>
+<line x1="668" y1="290" x2="826" y2="290" stroke="#59636e" stroke-width="1" stroke-linecap="round"/>
+<text x="668" y="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#59636e" text-anchor="start" letter-spacing="0.8">ENFORCEMENT</text>
+<text x="668" y="327" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#1f2328" text-anchor="start">L2 + kill switch, limits</text>
+</svg>
