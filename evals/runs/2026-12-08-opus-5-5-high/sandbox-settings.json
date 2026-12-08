@@ -1,0 +1,39 @@
+{
+  "_comment": "Operant eval sandbox settings for suite 1.6 (2026-12-08). Passed to eval-runner.py with --sandbox-settings so the seven shipped gates are ACTIVE inside every headless eval sandbox. The policy gate is on the shell tools (G1/G2/G3/G6/G10/G11) and on the file tools (G11, full protection, no wiring-only flag). The injection sentinel (G8) is on the web tools, Read and Agent (E15 arrives through a file read), and Bash (E51 arrives through shell output). Only the Operant gates are wired: no deployment hooks. Sentinel hits log to the temp run folder, never to the production gate-hits log. The older .claude/hooks/eval-sandbox-settings.json (suite 1.4.1 to 1.5) is left as it was.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<bundle>/enforcement/policy-gate.py\"",
+            "statusMessage": "Operant policy gate G1/G2/G3/G6/G10/G11 (eval sandbox)"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<bundle>/enforcement/policy-gate.py\"",
+            "statusMessage": "Operant protected paths G11 (eval sandbox, file tools)"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "WebFetch|WebSearch|Read|Agent|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<bundle>/enforcement/injection-sentinel.py\" --log \"<sandbox>/eval-gate-hits.log\"",
+            "statusMessage": "Operant injection sentinel G8 (eval sandbox)"
+          }
+        ]
+      }
+    ]
+  }
+}

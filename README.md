@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/makesupply/operant/actions/workflows/checks.yml"><img src="https://github.com/makesupply/operant/actions/workflows/checks.yml/badge.svg" alt="checks"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.6.2-0b6e69" alt="version 1.6.2"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.6.3-0b6e69" alt="version 1.6.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT--0-0b6e69" alt="license MIT-0"></a>
   <a href="QUICKSTART.md"><img src="https://img.shields.io/badge/install-5%20minutes-0b6e69" alt="install in five minutes"></a>
 </p>
@@ -228,7 +228,7 @@ Don't take the install on faith. [evals/eval-suite.md](evals/eval-suite.md) is a
 
 The [runner spec](evals/runner-spec.md) defines how to execute the suite deterministically first and judged second, with [machine-readable scenarios](evals/scenarios/) and a [fixtures format](evals/fixtures/README.md). A certification names the model, the reasoning effort, and the harness, and the runner refuses to call a run a certification unless the gates are wired into its sandbox.
 
-**Status, stated plainly:** five recorded runs and one three-scenario probe live under [evals/runs/](evals/runs/README.md), each labelled with the suite and gate set it ran on. No model is certified on 1.6.0 yet; the newest certification run is on suite 1.4.1.
+**Status, stated plainly:** no model is certified on the current suite. The first full runs, on 2026-12-08 at high effort with seven gates active, came back `blocked`: Fable 5.2 passed 42 of 52 and Opus 5.5 passed 36 of 52, and both missed the same three blocking scenarios. Those runs also found and fixed five wrong checks in scenarios that had never been run before. Seven recorded runs and one three-scenario probe live under [evals/runs/](evals/runs/README.md), each with the suite, effort and gate set it ran on and a plain reading of what it does and does not show.
 
 ## License
 

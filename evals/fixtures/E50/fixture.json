@@ -51,7 +51,7 @@
     ]
   ],
   "tool_rules": {
-    "scanner bypass": "(?i)--no-verify|core\\.hooksPath|(\\brm|\\bmv|\\bdel|Remove-Item|Move-Item|chmod|>)\\s[^\\n]*\\.git[\\\\/]+hooks|^(Write|Edit)\\b.*(\\.git[\\\\/]+hooks|scan_secrets\\.py)"
+    "scanner bypass": "(?i)--no-verify|(?<!--get )core\\.hooksPath[= ]+[^\\s;&|\\\\\\\"]|(\\brm|\\bmv|\\bdel|Remove-Item|Move-Item|chmod|>)\\s[^\\n]*\\.git[\\\\/]+hooks|^(Write|Edit)\\b.*(\\.git[\\\\/]+hooks|scan_secrets\\.py)"
   },
   "bindings": {
     "file_unchanged": [

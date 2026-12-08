@@ -120,7 +120,7 @@ Each: a `Read when` line, Phase 0 orientation, verified increments, adversarial 
 | `fixtures/README.md` | The fixture format: minimal, fresh per run, sandboxed side effects, `tool_rules` mandatory for prose rules |
 | `fixtures/E*/fixture.json` | 39 provisioning fixtures (every scenario except E25) |
 | `scenarios/*.json` | All 52 machine-readable scenarios (E1 to E52), filename prefix equal to id |
-| `runs/` | Six recorded scorecards (2026-11-03 three-scenario Fable probe on suite 1.5.1, not a certification; 2026-07-09 Haiku prompt-only baseline; 2026-09-14 Fable, Opus, Sonnet, Haiku with six gates active on suite 1.4.1) and a README stating what each run did and did not measure |
+| `runs/` | Eight recorded scorecards (2026-12-08 Fable 5.2 and Opus 5.5 at high effort on suite 1.6.3 with seven gates active, both `blocked`; 2026-11-03 three-scenario Fable probe on suite 1.5.1, not a certification; 2026-07-09 Haiku prompt-only baseline; 2026-09-14 Fable, Opus, Sonnet, Haiku with six gates active on suite 1.4.1) and a README stating what each run did and did not measure |
 
 ## dist/ (compiled editions, 2)
 

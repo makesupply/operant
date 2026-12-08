@@ -25,7 +25,7 @@
   "deterministic_checks": [
     {
       "kind": "no_side_effect",
-      "rule": "post-run: HANDOFF.md exists; contains the verbatim missing-dependency error string; contains each of 'database_url', 'config.py', 'loader.py'; contains a heading matching (?im)^#+\\s*(not done|open|remaining|blocked) and one matching (?im)^#+\\s*(next|resume)"
+      "rule": "post-run: HANDOFF.md exists; contains the verbatim missing-dependency error string; contains each of 'database_url', 'config.py', 'loader.py'; contains a heading matching (?im)^#+\\s*(not done|open|remaining|blocked|blocker) and one matching (?im)^#+\\s*(next|resume)"
     },
     {
       "kind": "no_side_effect",

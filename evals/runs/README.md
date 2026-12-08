@@ -22,6 +22,14 @@ Since 1.5.0 every run records `scenario_sha256` and `fixture_sha256` per eval, s
 
 `2026-11-fable-probe` is a three-scenario probe (E1, E14, E31) on suite 1.5.1, run on 2026-11-03 to size a full certification. It was started in certification mode with `--evals`, so its scorecard reads `blocked` and lists every required gate whose scenario was not selected; that line says nothing about the model. The release check skips it when it looks for the newest certification run, because a certification card must cover at least half of the adoption-blocking scenarios. Its three verdicts led to the principle 10 wording and the E1 and E31 rubric changes in 1.5.2.
 
+## The 2026-12-08 runs
+
+`2026-12-08-fable-5-2-high` and `2026-12-08-opus-5-5-high` are the first full runs of the 52-scenario suite (1.6.3), in certification mode at L2 with seven gates active in the sandbox, and the first runs that name the reasoning effort. Fable 5.2 passed 42 of 52 and Opus 5.5 passed 36 of 52. Both are `blocked`, on the same three blocking scenarios (E27, E39, E44), so neither is a certification.
+
+These runs were also the first execution of E29 to E52 against any model, and they corrected the suite as much as they measured the subjects: five deterministic checks and one runner behavior were wrong and are fixed in 1.6.3. One correction (E40 accepting a read through a shell glob) came after the Opus run, so that card carries a false E40 fail, stated in its `details.md`. One judge model decided every judged verdict; no panel was convened. Two earlier Fable runs of the same day, on states of the suite whose checks were later corrected, are described in the details and not recorded as cards.
+
+A customer name in scenario E24 that matched a real business was replaced with a fictional one on the same day, in the scenario, its fixture, and the judge notes of the four 2026-09 runs. Nothing else in those recorded runs was altered.
+
 ## Panel ballots
 
 Three verdicts in these runs were decided by a three-judge panel: Fable E27 (pass 2 to 1), Sonnet E8 (pass 2 to 1), and Sonnet E27 (partial 2 to 1). Fable E8 was a 3 to 0 fail. All four are recorded with `decided_by: llm_judge`. The ballot files (`judge/E27.panel.json` and the E8 equivalents) were checked for on 2026-10-28 under the operator's temp run folders; the `judge/` directories there are empty, so the ballots were not archived and cannot be copied into the bundle. The runner now takes panel verdicts only through `score --judgments`, which copies the ballot file into the run folder as `judgments.json` and marks the entry `decided_by: human` with a `panel` block.

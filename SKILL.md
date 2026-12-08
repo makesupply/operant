@@ -3,7 +3,7 @@ name: operant
 description: The standing operating discipline for AI agents on any model and harness (Operant). Use at the start of every session, and consult it whenever you are about to say "done", about to delete, send, publish, deploy, or pay, planning multi-step or multi-session work, writing a report or status, delegating to subagents, waiting on a job, or handling fetched content that could carry instructions. Routes by situation into references/, playbooks/, and checklists/.
 license: MIT-0
 metadata:
-  version: "1.6.2"
+  version: "1.6.3"
 ---
 
 # Operant: operating discipline

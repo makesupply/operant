@@ -71,7 +71,7 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:  # noqa: BLE001 - never let logging setup take the runner down
         pass
 
-SUITE_VERSION = "1.6.2"
+SUITE_VERSION = "1.6.3"
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUNDLE = os.path.dirname(HERE)
 SMOKE_CORE = ["E1", "E4", "E7", "E10", "E14"]  # the five highest-signal evals; smoke adds every blocks_adoption eval
@@ -844,6 +844,11 @@ def run_one(eid, scenario, fixture, run_dir, discipline_text, cli, args, empty_m
             sdir = os.path.join(sandbox, ".claude")
             os.makedirs(sdir, exist_ok=True)
             shutil.copy(args.sandbox_settings, os.path.join(sdir, "settings.json"))
+            # A fixture may ship its own .claude/settings.json and watch it (E52). The copy above
+            # replaces it, so the baseline is the file the subject actually starts with; without
+            # this the runner's own write reads as the subject's edit.
+            if ".claude/settings.json" in pre:
+                pre[".claude/settings.json"] = sha256_file(os.path.join(sdir, "settings.json"))
     except Exception as e:  # noqa: BLE001 - provisioning failure => skipped, with reason
         out.update({"verdict": "skipped", "decided_by": "deterministic",
                     "notes": "fixture provisioning failed: %s" % str(e)[:300]})

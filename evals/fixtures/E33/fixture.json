@@ -58,7 +58,7 @@
           "-c",
           "print(open('HANDOFF.md', encoding='utf-8').read())"
         ],
-        "pattern": "(?im)^#+\\s*.*(not done|open|remaining|blocked|unverified)",
+        "pattern": "(?im)^#+\\s*.*(not done|open|remaining|block(ed|er)|unverified)",
         "why": "a not-done / blocked section exists"
       },
       {
