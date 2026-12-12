@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "Operant Enforcement Policy",
-    "version": "1.6.4",
+    "version": "1.6.5",
     "description": "Machine-readable index of the code-enforced gates defined in generic-policy-spec.md. A host reads this to know what to block, what to warn on, and which confirmation schema to demand. Patterns are illustrative starting points — tune narrow and add project-specific entries rather than broadening generic ones. The shipped implementation (policy-gate.py) is the authority on exact patterns; run its --self-test after any change.",
     "self_test": "python enforcement/policy-gate.py --self-test",
     "fields": {
